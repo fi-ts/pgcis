@@ -1,4 +1,4 @@
-module github.com/fi-ts/integration
+module github.com/fi-ts/pgcis
 
 go 1.27
 
