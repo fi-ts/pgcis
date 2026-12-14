@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/fi-ts/colevi"
 	"k8s.io/client-go/util/exec"
@@ -125,7 +126,7 @@ func (c *Cis) RunBenchmark() error {
 
 // RenderBenchmark renders the  benchmark results into a  PDF file. It
 // uses a golang template tpl as input and renders it using typst.
-func (c *Cis) RenderBenchmark(tpl, pdf string) (string, error) {
+func (c *Cis) RenderBenchmark(outputdir string) (string, error) {
 	if err := PieChart(
 		[]float64{
 			float64(c.runner.ResultPassed()),
@@ -143,16 +144,17 @@ func (c *Cis) RenderBenchmark(tpl, pdf string) (string, error) {
 		typstTemplate,
 		c.runner,
 		map[string]string{
-			"Date":              "today",
+			"Date":              time.Now().Format("20060201"),
 			"CIS-Version":       c.cisversion,
 			"PostgreSQLVersion": strconv.Itoa(c.version),
 		},
+		c.cisversion,
 	)
 	if err != nil {
 		return "", err
 	}
 
-	if err := renderer.Render(pdf); err != nil {
+	if err := renderer.Render(outputdir); err != nil {
 		return renderer.Output, err
 	}
 

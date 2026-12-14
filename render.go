@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"os/exec"
+	"path"
 	tpl "text/template"
 
 	"github.com/fi-ts/colevi"
@@ -14,19 +15,20 @@ import (
 
 // Renderer is a custom Typst renderer. It uses a colevi.Runner to fill template vars.
 type Renderer struct {
-	Template, Version string
-	Runner            *colevi.Runner
-	Env               map[string]string
-	source            string // compiled typst file
-	Output            string // typst output
+	Version, CisVersion string
+	Runner              *colevi.Runner
+	Env                 map[string]string
+	source              string // compiled typst file
+	Output              string // typst output
 }
 
 // NewRenderer returns a new Renderer. values of the env arg
-func NewRenderer(template string, run *colevi.Runner, env map[string]string) (*Renderer, error) {
+func NewRenderer(template string, run *colevi.Runner, env map[string]string, cisversion string) (*Renderer, error) {
 	r := &Renderer{
-		Runner:  run,
-		Env:     env,
-		Version: VERSION,
+		Runner:     run,
+		Env:        env,
+		Version:    VERSION,
+		CisVersion: cisversion,
 	}
 
 	source, err := r.GetTemplate(template)
@@ -57,7 +59,7 @@ func (r *Renderer) GetTemplate(raw string) (string, error) {
 	return buf.String(), nil
 }
 
-func (r *Renderer) Render(pdffile string) error {
+func (r *Renderer) Render(outputdir string) error {
 	typstfile := "generated.typ"
 
 	fd, err := os.Create(typstfile)
@@ -74,6 +76,8 @@ func (r *Renderer) Render(pdffile string) error {
 	if err != nil {
 		return fmt.Errorf("failed to write typst to file %s: %w", typstfile, err)
 	}
+
+	pdffile := path.Join(outputdir, fmt.Sprintf("PostgreSQL-CIS-Benchmark-Report-%s-%s.pdf", r.Version, r.CisVersion))
 
 	typstcmd := exec.CommandContext(
 		context.Background(),
