@@ -1,0 +1,1 @@
+../base/5.6-Ensure-password-complexity-is-configured.bash

@@ -1,0 +1,1 @@
+../base/3.1.5-Ensure-the-filename-pattern-for-log-files-is-set-correctly.bash

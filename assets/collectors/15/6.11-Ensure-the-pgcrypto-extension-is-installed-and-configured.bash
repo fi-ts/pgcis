@@ -1,0 +1,1 @@
+../base/6.11-Ensure-the-pgcrypto-extension-is-installed-and-configured.bash

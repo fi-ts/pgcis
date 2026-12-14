@@ -1,0 +1,1 @@
+../base/7.5-Ensure-streaming-replication-parameters-are-configured.bash

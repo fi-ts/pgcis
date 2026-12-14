@@ -1,0 +1,49 @@
+package pgcis
+
+import (
+	"fmt"
+	"os"
+
+	"github.com/go-analyze/charts"
+)
+
+// PieChart writes  a png image  to the current directory  which shows
+// the result stats as pie chart.
+//
+// We are  using the grafana  theme as this  uses green for  the first
+// column. Therefore put the number of passed tests first into stats.
+func PieChart(stats []float64, names []string, title string, pngfile string) error {
+	opt := charts.NewPieChartOptionWithData(stats)
+	opt.Title = charts.TitleOption{
+		Text:      title,
+		Offset:    charts.OffsetCenter,
+		FontStyle: charts.NewFontStyleWithSize(10),
+	}
+	opt.Padding = charts.NewBoxEqual(20)
+	opt.Legend = charts.LegendOption{
+		SeriesNames: names,
+		Show:        new(false),
+		FontStyle:   charts.NewFontStyleWithSize(9),
+	}
+
+	opt.Theme = charts.GetTheme(charts.ThemeGrafana).
+		WithBackgroundColor(charts.ColorWhite).
+		WithTextColor(charts.ColorBlack)
+
+	p := charts.NewPainter(
+		charts.PainterOptions{
+			OutputFormat: charts.ChartOutputPNG,
+			Width:        450,
+			Height:       300,
+		})
+
+	if err := p.PieChart(opt); err != nil {
+		return fmt.Errorf("failed to generate pie chart: %w", err)
+	} else if buf, err := p.Bytes(); err != nil {
+		return fmt.Errorf("failed to retrieve bytes from chart buffer: %w", err)
+	} else if err = os.WriteFile(pngfile, buf, 0600); err != nil {
+		return fmt.Errorf("failed to write pie chart png: %w", err)
+	}
+
+	return nil
+}

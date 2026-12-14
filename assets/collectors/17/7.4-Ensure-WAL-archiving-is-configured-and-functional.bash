@@ -1,0 +1,1 @@
+../base/7.4-Ensure-WAL-archiving-is-configured-and-functional.bash

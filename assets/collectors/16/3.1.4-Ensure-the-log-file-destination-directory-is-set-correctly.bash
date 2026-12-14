@@ -1,0 +1,1 @@
+../base/3.1.4-Ensure-the-log-file-destination-directory-is-set-correctly.bash

@@ -1,0 +1,1 @@
+../base/2.2-Ensure-extension-directory-has-appropriate-ownership-and-permissions.bash

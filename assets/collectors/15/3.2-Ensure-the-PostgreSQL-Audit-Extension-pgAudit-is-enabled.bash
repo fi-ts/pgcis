@@ -1,0 +1,1 @@
+../base/3.2-Ensure-the-PostgreSQL-Audit-Extension-pgAudit-is-enabled.bash

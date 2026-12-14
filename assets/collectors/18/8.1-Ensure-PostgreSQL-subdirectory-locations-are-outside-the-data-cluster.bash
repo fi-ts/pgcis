@@ -1,0 +1,1 @@
+../base/8.1-Ensure-PostgreSQL-subdirectory-locations-are-outside-the-data-cluster.bash

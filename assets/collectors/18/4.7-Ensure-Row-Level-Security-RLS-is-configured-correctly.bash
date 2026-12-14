@@ -1,0 +1,1 @@
+../base/4.7-Ensure-Row-Level-Security-RLS-is-configured-correctly.bash

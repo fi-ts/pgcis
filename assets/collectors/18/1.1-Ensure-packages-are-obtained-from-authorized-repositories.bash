@@ -1,0 +1,1 @@
+../base/1.1-Ensure-packages-are-obtained-from-authorized-repositories.bash

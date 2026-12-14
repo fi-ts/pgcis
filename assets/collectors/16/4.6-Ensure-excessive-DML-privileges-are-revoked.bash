@@ -1,0 +1,1 @@
+../base/4.6-Ensure-excessive-DML-privileges-are-revoked.bash

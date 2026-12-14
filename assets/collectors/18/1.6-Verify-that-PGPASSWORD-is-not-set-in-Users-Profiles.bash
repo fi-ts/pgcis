@@ -1,0 +1,1 @@
+../base/1.6-Verify-that-PGPASSWORD-is-not-set-in-Users-Profiles.bash

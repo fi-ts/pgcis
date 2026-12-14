@@ -1,0 +1,1 @@
+../base/3.1.2-Ensure-the-log-destinations-are-set-correctly.bash

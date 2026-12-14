@@ -1,0 +1,1 @@
+../base/3.1.7-Ensure-log_truncate_on_rotation-is-enabled.bash

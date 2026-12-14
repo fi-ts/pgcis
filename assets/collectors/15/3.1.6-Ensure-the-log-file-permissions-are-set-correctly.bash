@@ -1,0 +1,1 @@
+../base/3.1.6-Ensure-the-log-file-permissions-are-set-correctly.bash

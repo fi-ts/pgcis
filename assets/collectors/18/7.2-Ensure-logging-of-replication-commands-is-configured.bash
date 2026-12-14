@@ -1,0 +1,1 @@
+../base/7.2-Ensure-logging-of-replication-commands-is-configured.bash

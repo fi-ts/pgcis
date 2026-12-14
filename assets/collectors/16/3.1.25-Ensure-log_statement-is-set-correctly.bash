@@ -1,0 +1,1 @@
+../base/3.1.25-Ensure-log_statement-is-set-correctly.bash

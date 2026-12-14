@@ -1,0 +1,1 @@
+../base/4.10-Ensure-all-accounts-that-can-log-in-have-passwords.bash
