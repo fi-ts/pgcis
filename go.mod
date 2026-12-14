@@ -1,4 +1,4 @@
-module pgcis
+module github.com/fi-ts/pgcis
 
 go 1.26.0
 
