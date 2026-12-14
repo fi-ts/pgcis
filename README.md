@@ -3,7 +3,21 @@
 
 # pgcis - Golang module to check a PostgreSQL on kubernetes against CIS benchmarks
 
-This module can be used to collect evidence from systems in parallel and generate a PDF report. [typst](https://github.com/typst/typst/) must be installed.
+This module can  be used to collect evidence from  systems in parallel
+and  generate a  PDF report.  [typst](https://github.com/typst/typst/)
+must be installed.
+
+## Manual CIS Benchmark
+
+It is also possible to execute the test locally. To do this you need to
+fulfil the following prequisites:
+
+- install [nachweis](https://github.com/fi-ts/nachweis)
+- install [yq](https://github.com/mikefarah/yq)
+- on some service cluster (preferrably a test cluster) create a new postgres instance with 3 replicas
+- switch context to the cluster and set default namespace to the newly created instance
+- execute `make`
+
 
 # Report bugs
 
