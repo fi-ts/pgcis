@@ -2,15 +2,14 @@ module example
 
 go 1.27.0
 
-replace github.com/fi-ts/pgcis => /home/scip/fits/git/pgcis
+replace github.com/fi-ts/pgcis => ..
 
 require (
-	github.com/fi-ts/pgcis v0.0.5
+	github.com/fi-ts/pgcis v0.0.6
 	k8s.io/client-go v0.37.4
 )
 
 require (
-	github.com/alecthomas/repr v0.5.4 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/dustin/go-humanize v1.0.1 // indirect
 	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
