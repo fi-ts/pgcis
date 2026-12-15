@@ -8,6 +8,13 @@ package pgcis
 var (
 staticCollectors = []*Collector{
     &Collector{
+        Name: `assets/collectors/0/1.1-Check-pgcis-module-is-working`,
+        Version: 0,
+        Code: `
+fail() { >&2 echo "FAIL: $*"; exit 1; }
+echo "ok"`,
+    },
+    &Collector{
         Name: `assets/collectors/15/1.1-Ensure-packages-are-obtained-from-authorized-repositories`,
         Version: 15,
         Code: `
