@@ -3,6 +3,7 @@ package pgcis
 import (
 	"errors"
 	"fmt"
+	"log"
 	"strconv"
 	"strings"
 	"time"
@@ -16,7 +17,7 @@ const (
 	// this particular test is not applicable/disabled
 	ExitDisabled = 42
 
-	VERSION = "v0.0.1"
+	VERSION = "v0.0.6"
 )
 
 // Res stores result template strings to be used for rendering
@@ -126,8 +127,10 @@ func (c *Cis) RunBenchmark() error {
 
 // RenderBenchmark renders the  benchmark results into a  PDF file. It
 // uses a golang template tpl as input and renders it using typst.
-func (c *Cis) RenderBenchmark(outputdir string) (string, error) {
-	if err := PieChart(
+func (c *Cis) RenderBenchmark(outputdir string) (string, string, error) {
+	p := &pie{pngfile: "pie.png"}
+
+	if err := p.PieChart(
 		[]float64{
 			float64(c.runner.ResultPassed()),
 			float64(c.runner.ResultFailed()),
@@ -135,10 +138,14 @@ func (c *Cis) RenderBenchmark(outputdir string) (string, error) {
 		},
 		[]string{c.results.pass, c.results.fail, c.results.dis},
 		fmt.Sprintf("Degree of fulfilment (%s)", c.runner.ResultPercent()),
-		"pie.png",
 	); err != nil {
-		return "", err
+		return "", "", err
 	}
+	defer func() {
+		if err := p.Close(); err != nil {
+			log.Fatalf("failed to remove %s: %s", p.pngfile, err)
+		}
+	}()
 
 	renderer, err := NewRenderer(
 		typstTemplate,
@@ -149,16 +156,17 @@ func (c *Cis) RenderBenchmark(outputdir string) (string, error) {
 			"PostgreSQLVersion": strconv.Itoa(c.version),
 		},
 		c.cisversion,
+		c.version,
 	)
 	if err != nil {
-		return "", err
+		return "", "", err
 	}
 
 	if err := renderer.Render(outputdir); err != nil {
-		return renderer.Output, err
+		return renderer.Output, "", err
 	}
 
-	return renderer.Output, nil
+	return renderer.Output, renderer.PDF, nil
 }
 
 func title(t string) string {
