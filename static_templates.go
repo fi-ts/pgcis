@@ -11,7 +11,6 @@ var (
 // to avoid repetitions
 
 #let date = [ {{ .Env.Date }} ]
-#let user = [ {{ .Env.User }} ]
 
 
 // general page style, landscape format with minimal margins
