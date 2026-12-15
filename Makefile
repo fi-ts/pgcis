@@ -3,6 +3,7 @@
 VERSION    = 17
 CISVERSION:= $(shell ls assets/cis-benchmarks-pdfs/*$(VERSION)* | sed -e 's/.*_//' -e 's/.pdf//') 
 TPL        = CIS-Benchmark.typ
+CITPL      = CIS-Benchmark-CI.typ
 COLLECTORS = assets/collectors
 TS        := $(shell date --rfc-3339 date)
 OUT        = Nachweis-CIS-Benchmark-Postgres-$(VERSION)-$(TS).pdf
@@ -37,7 +38,7 @@ debug:
 
 gencollectors:
 	./scripts/gencollectors.sh
-	./scripts/gentemplates.sh $(TPL)
+	./scripts/gentemplates.sh $(CITPL)
 
 
 lint:
