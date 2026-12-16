@@ -33,6 +33,7 @@ type Cis struct {
 	cisversion string
 	ns         string
 	results    Res
+	ignores    []string
 }
 
 // UnsupportedVersionError will  be thrown  when a  CIS report  for an
@@ -51,7 +52,8 @@ func (e *UnsupportedVersionError) Error() string {
 // client stores the kubernetes client config and rest config, create it yourself
 // version is the major postgres version under test
 // ns is the namespace of the instance under test
-func NewCis(client *Client, version int, ns string) (*Cis, error) {
+// ignores is a list of regexes to ignore certain benchmark tests matching their names
+func NewCis(client *Client, version int, ns string, ignores []string) (*Cis, error) {
 	_, ok := cisVersions[version]
 	if !ok {
 		return nil, &UnsupportedVersionError{version: version}
@@ -62,6 +64,7 @@ func NewCis(client *Client, version int, ns string) (*Cis, error) {
 		version:    version,
 		ns:         ns,
 		cisversion: cisVersions[version],
+		ignores:    ignores,
 		results:    Res{pass: "passed", fail: "failed", dis: "not applicable"},
 	}, nil
 }
@@ -110,6 +113,7 @@ func (c *Cis) RunBenchmark() error {
 
 	c.runner = colevi.NewRunner().
 		WithCollectors(collectors).
+		WithIgnoreList(c.ignores).
 		WithEnv(
 			[]string{
 				"PostgreSQLVersion=" + strconv.Itoa(c.version),
