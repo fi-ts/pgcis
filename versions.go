@@ -17,5 +17,6 @@ var (
 // VersionSupported returns if a postgres version is supported
 func VersionSupported(v int) bool {
 	_, ok := cisVersions[v]
+
 	return ok
 }
