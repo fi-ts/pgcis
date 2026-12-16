@@ -53,9 +53,23 @@ func (p *pie) PieChart(stats []float64, names []string, title string) error {
 }
 
 func (p *pie) Close() error {
+	if !fileExists(p.pngfile) {
+		return nil
+	}
+
 	if err := os.Remove(p.pngfile); err != nil {
 		return fmt.Errorf("failed to delete temporary png file %s: %w", p.pngfile, err)
 	}
 
 	return nil
+}
+
+func fileExists(filename string) bool {
+	info, err := os.Stat(filename)
+	if err != nil {
+		// return false on any error
+		return false
+	}
+
+	return !info.IsDir()
 }
