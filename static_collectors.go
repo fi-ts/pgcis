@@ -8,14 +8,14 @@ package pgcis
 var (
 staticCollectors = []*Collector{
     &Collector{
-        Name: `assets/collectors/0/1.1-Check-pgcis-module-is-working`,
+        Name: `1.1-Check-pgcis-module-is-working`,
         Version: 0,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
 echo "ok"`,
     },
     &Collector{
-        Name: `assets/collectors/15/1.1-Ensure-packages-are-obtained-from-authorized-repositories`,
+        Name: `1.1-Ensure-packages-are-obtained-from-authorized-repositories`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -44,7 +44,7 @@ echo "Verfied PGP signing key:"
 echo "$res"`,
     },
     &Collector{
-        Name: `assets/collectors/15/1.2-Ensure-only-required-packages-are-installed`,
+        Name: `1.2-Ensure-only-required-packages-are-installed`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -54,7 +54,7 @@ fail() { >&2 echo "FAIL: $*"; exit 1; }
 echo "We are using a Docker image with well defined packages installed. See: https://github.com/zalando/spilo"`,
     },
     &Collector{
-        Name: `assets/collectors/15/1.3-Ensure-systemd-Service-Files-Are-Enabled`,
+        Name: `1.3-Ensure-systemd-Service-Files-Are-Enabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -65,7 +65,7 @@ echo "Check disabled. Systemd is not installed and not being used in spilo image
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/1.4-Ensure-Data-Cluster-Initialized-Successfully`,
+        Name: `1.4-Ensure-Data-Cluster-Initialized-Successfully`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -87,7 +87,7 @@ echo "data directory permissions ok: $res"
     `,
     },
     &Collector{
-        Name: `assets/collectors/15/1.5-Ensure-the-Latest-Security-Patches-are-Applied`,
+        Name: `1.5-Ensure-the-Latest-Security-Patches-are-Applied`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -114,7 +114,7 @@ fi
 echo have "${have/)/}" installed which matches latest available "$should"`,
     },
     &Collector{
-        Name: `assets/collectors/15/1.6-Verify-that-PGPASSWORD-is-not-set-in-Users-Profiles`,
+        Name: `1.6-Verify-that-PGPASSWORD-is-not-set-in-Users-Profiles`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -124,7 +124,7 @@ echo "Check disabled. PGPASSWORD is set in env, which is a requirement in a kube
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/1.7-Verify-that-the-PGPASSWORD-Environment-Variable-is-not-in-use`,
+        Name: `1.7-Verify-that-the-PGPASSWORD-Environment-Variable-is-not-in-use`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -134,7 +134,7 @@ echo "Check disabled. PGPASSWORD is set in env, which is required in a kubernete
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/2.1-Ensure-the-file-permissions-mask-is-correct`,
+        Name: `2.1-Ensure-the-file-permissions-mask-is-correct`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -153,7 +153,7 @@ fi
 echo umask "$res" is good`,
     },
     &Collector{
-        Name: `assets/collectors/15/2.2-Ensure-extension-directory-has-appropriate-ownership-and-permissions`,
+        Name: `2.2-Ensure-extension-directory-has-appropriate-ownership-and-permissions`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -173,7 +173,7 @@ echo extension dir permissions are ok
 echo $res`,
     },
     &Collector{
-        Name: `assets/collectors/15/2.3-Disable-PostgreSQL-Command-History`,
+        Name: `2.3-Disable-PostgreSQL-Command-History`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -184,7 +184,7 @@ echo "Check disabled. psql is not being used by humans inside kubernetes pods. I
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/2.4-Ensure-Passwords-are-not-stored-in-the-service-file`,
+        Name: `2.4-Ensure-Passwords-are-not-stored-in-the-service-file`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -199,7 +199,7 @@ fi
 echo "ok, no .pg_service.conf file in use"`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.10-Ensure-the-correct-Syslog-facility-is-selected`,
+        Name: `3.1.10-Ensure-the-correct-Syslog-facility-is-selected`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -209,7 +209,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.11-Ensure-Syslog-messages-are-not-suppressed`,
+        Name: `3.1.11-Ensure-Syslog-messages-are-not-suppressed`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -220,7 +220,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.12-Ensure-Syslog-messages-are-not-lost-due-to-size`,
+        Name: `3.1.12-Ensure-Syslog-messages-are-not-lost-due-to-size`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -231,7 +231,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.13-Ensure-the-program-name-for-PostgreSQL-Syslog`,
+        Name: `3.1.13-Ensure-the-program-name-for-PostgreSQL-Syslog`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -242,7 +242,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.14-Ensure-the-correct-messages-are-written-to-the-server-log`,
+        Name: `3.1.14-Ensure-the-correct-messages-are-written-to-the-server-log`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -258,7 +258,7 @@ fi
 echo ok log_min_messages set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.15-Ensure-the-correct-SQL-statements-generating-errors-are-recorded`,
+        Name: `3.1.15-Ensure-the-correct-SQL-statements-generating-errors-are-recorded`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -275,7 +275,7 @@ fi
 echo ok log_min_error_statement set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.16-Ensure-debug_print_parse-is-disabled`,
+        Name: `3.1.16-Ensure-debug_print_parse-is-disabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -291,7 +291,7 @@ fi
 echo ok debug_print_parse disabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.17-Ensure-debug_print_rewritten-is-disabled`,
+        Name: `3.1.17-Ensure-debug_print_rewritten-is-disabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -307,7 +307,7 @@ fi
 echo ok debug_print_rewritten disabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.18-Ensure-debug_print_plan-is-disabled`,
+        Name: `3.1.18-Ensure-debug_print_plan-is-disabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -323,7 +323,7 @@ fi
 echo ok debug_print_plan disabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.19-Ensure-debug_pretty_print-is-enabled`,
+        Name: `3.1.19-Ensure-debug_pretty_print-is-enabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -339,7 +339,7 @@ fi
 echo ok debug_pretty_print set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.20-Ensure-log_connections-is-enabled`,
+        Name: `3.1.20-Ensure-log_connections-is-enabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -355,7 +355,7 @@ fi
 echo ok log_connections set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.21-Ensure-log_disconnections-is-enabled`,
+        Name: `3.1.21-Ensure-log_disconnections-is-enabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -371,7 +371,7 @@ fi
 echo ok log_disconnections set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.22-Ensure-log_error_verbosity-is-set-correctly`,
+        Name: `3.1.22-Ensure-log_error_verbosity-is-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -387,7 +387,7 @@ fi
 echo ok log_error_verbosity set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.23-Ensure-log_hostname-is-set-correctly`,
+        Name: `3.1.23-Ensure-log_hostname-is-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -403,7 +403,7 @@ fi
 echo ok log_hostname disabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.24-Ensure-log_line_prefix-is-set-correctly`,
+        Name: `3.1.24-Ensure-log_line_prefix-is-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -419,7 +419,7 @@ fi
 echo ok log_line_prefix set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.25-Ensure-log_statement-is-set-correctly`,
+        Name: `3.1.25-Ensure-log_statement-is-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -434,7 +434,7 @@ fi
 echo ok log_statement set to ddl`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.26-Ensure-log_timezone-is-set-correctly`,
+        Name: `3.1.26-Ensure-log_timezone-is-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -449,7 +449,7 @@ fi
 echo ok log_timezone set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.2-Ensure-the-log-destinations-are-set-correctly`,
+        Name: `3.1.2-Ensure-the-log-destinations-are-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -468,7 +468,7 @@ fi
 echo ok csvlog configured`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.3-Ensure-the-logging-collector-is-enabled`,
+        Name: `3.1.3-Ensure-the-logging-collector-is-enabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -483,7 +483,7 @@ fi
 echo ok logging_collector disabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.4-Ensure-the-log-file-destination-directory-is-set-correctly`,
+        Name: `3.1.4-Ensure-the-log-file-destination-directory-is-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -498,7 +498,7 @@ fi
 echo ok log_directory set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.5-Ensure-the-filename-pattern-for-log-files-is-set-correctly`,
+        Name: `3.1.5-Ensure-the-filename-pattern-for-log-files-is-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -514,7 +514,7 @@ fi
 echo ok log_filename set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.6-Ensure-the-log-file-permissions-are-set-correctly`,
+        Name: `3.1.6-Ensure-the-log-file-permissions-are-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -530,7 +530,7 @@ fi
 echo ok log_file_mode set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.7-Ensure-log_truncate_on_rotation-is-enabled`,
+        Name: `3.1.7-Ensure-log_truncate_on_rotation-is-enabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -546,7 +546,7 @@ fi
 echo ok log_truncate_on_rotation set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.8-Ensure-the-maximum-log-file-lifetime-is-set-correctly`,
+        Name: `3.1.8-Ensure-the-maximum-log-file-lifetime-is-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -562,7 +562,7 @@ fi
 echo ok log_rotation_age set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.1.9-Ensure-the-maximum-log-file-size-is-set-correctly`,
+        Name: `3.1.9-Ensure-the-maximum-log-file-size-is-set-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -578,7 +578,7 @@ fi
 echo ok log_rotation_size set`,
     },
     &Collector{
-        Name: `assets/collectors/15/3.2-Ensure-the-PostgreSQL-Audit-Extension-pgAudit-is-enabled`,
+        Name: `3.2-Ensure-the-PostgreSQL-Audit-Extension-pgAudit-is-enabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -593,7 +593,7 @@ fi
 echo ok shared_preload_libraries contains pgaudit`,
     },
     &Collector{
-        Name: `assets/collectors/15/4.1-Ensure-Interactive-Login-is-Disabled`,
+        Name: `4.1-Ensure-Interactive-Login-is-Disabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -608,7 +608,7 @@ fi
 echo ok postgres user cannot login`,
     },
     &Collector{
-        Name: `assets/collectors/15/4.2-Ensure-sudo-is-configured-correctly`,
+        Name: `4.2-Ensure-sudo-is-configured-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -618,7 +618,7 @@ echo "Check disabled. Sudo is not installed in spilo images. See https://github.
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/4.3-Ensure-excessive-administrative-privileges-are-revoked`,
+        Name: `4.3-Ensure-excessive-administrative-privileges-are-revoked`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -633,7 +633,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/15/4.4-Lock-Out-Accounts-if-Not-Currently-in-Use`,
+        Name: `4.4-Lock-Out-Accounts-if-Not-Currently-in-Use`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -644,7 +644,7 @@ echo "Check disabled. We are the PaaS provider and as such unable to tell if a u
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/4.5-Ensure-excessive-function-privileges-are-revoked`,
+        Name: `4.5-Ensure-excessive-function-privileges-are-revoked`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -660,7 +660,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/15/4.6-Ensure-excessive-DML-privileges-are-revoked`,
+        Name: `4.6-Ensure-excessive-DML-privileges-are-revoked`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -670,7 +670,7 @@ echo "Check disabled. This can only be tested manually on a production instance 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/4.7-Ensure-Row-Level-Security-RLS-is-configured-correctly`,
+        Name: `4.7-Ensure-Row-Level-Security-RLS-is-configured-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -680,7 +680,7 @@ echo "Check disabled. This can only be tested manually on a production instance 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/4.8-Ensure-the-set_user-extension-is-installed`,
+        Name: `4.8-Ensure-the-set_user-extension-is-installed`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -695,7 +695,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/15/4.9-Make-use-of-predefined-roles`,
+        Name: `4.9-Make-use-of-predefined-roles`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -710,7 +710,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/15/5.1-Do-Not-Specify-Passwords-in-the-Command-Line`,
+        Name: `5.1-Do-Not-Specify-Passwords-in-the-Command-Line`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -720,7 +720,7 @@ echo "Check disabled. No interactive psql or any other sql session runs on a kub
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/5.2-Ensure-PostgreSQL-is-Bound-to-an-IP-Address`,
+        Name: `5.2-Ensure-PostgreSQL-is-Bound-to-an-IP-Address`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -731,7 +731,7 @@ echo "Check disabled. Database runs inside a kubernetes pod. Ip address assignme
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/5.3-Ensure-login-via-local-UNIX-Domain-Socket-is-configured-correctly`,
+        Name: `5.3-Ensure-login-via-local-UNIX-Domain-Socket-is-configured-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -741,7 +741,7 @@ echo "Check disabled. No local unix users beside 'postgres' exist in a spilo ima
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/5.4-Ensure-login-via-host-TCP-IP-Socket-is-configured-correctly`,
+        Name: `5.4-Ensure-login-via-host-TCP-IP-Socket-is-configured-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -756,7 +756,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/15/5.5-Ensure-per-account-connection-limits-are-used`,
+        Name: `5.5-Ensure-per-account-connection-limits-are-used`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -768,7 +768,7 @@ echo "Check disabled. Users are created by Zalando Postgres Operator. One can su
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/5.6-Ensure-password-complexity-is-configured`,
+        Name: `5.6-Ensure-password-complexity-is-configured`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -778,7 +778,7 @@ echo "Check disabled. Customers maintain their user credentials themselfes, ther
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.10-Ensure-Weak-SSL-TLS-Ciphers-Are-Disabled`,
+        Name: `6.10-Ensure-Weak-SSL-TLS-Ciphers-Are-Disabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -820,7 +820,7 @@ fi
 echo "ok. only secure TLS ciphers are enabled: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.11-Ensure-the-pgcrypto-extension-is-installed-and-configured`,
+        Name: `6.11-Ensure-the-pgcrypto-extension-is-installed-and-configured`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -838,7 +838,7 @@ fi
 
 # PVC and StorageClass are set by Makefile or ENV
 
-if [[ "$StorageClass" =~ encrypted ]]; then
+if [[ "$StorageClass" =~ encrypted|gold ]]; then
     echo "ok. PVC $PVC is encrypted: $StorageClass"
     exit
 fi
@@ -846,7 +846,7 @@ fi
 fail "storage class of PVC $PVC is not encrypted"`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.1-Understanding-attack-vectors-and-runtime-parameters`,
+        Name: `6.1-Understanding-attack-vectors-and-runtime-parameters`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -932,7 +932,7 @@ fi
 echo "All settings are not at their approved values"`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.2-Ensure-backend-runtime-parameters-are-configured-correctly`,
+        Name: `6.2-Ensure-backend-runtime-parameters-are-configured-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -949,7 +949,7 @@ fi
 echo "ok. backend runtime parameters are set correctly."`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.3-Ensure-Postmaster-Runtime-Parameters-are-Configured`,
+        Name: `6.3-Ensure-Postmaster-Runtime-Parameters-are-Configured`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -961,7 +961,7 @@ echo "Check disabled. Postmaster settings differ on every instance and cannot be
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.4-Ensure-SIGHUP-Runtime-Parameters-are-Configured`,
+        Name: `6.4-Ensure-SIGHUP-Runtime-Parameters-are-Configured`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -973,7 +973,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.5-Ensure-Superuser-Runtime-Parameters-are-Configured`,
+        Name: `6.5-Ensure-Superuser-Runtime-Parameters-are-Configured`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -985,7 +985,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled"`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.6-Ensure-User-Runtime-Parameters-are-Configured`,
+        Name: `6.6-Ensure-User-Runtime-Parameters-are-Configured`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -997,7 +997,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.7-Ensure-FIPS-140-2-OpenSSL-Cryptography-Is-Used`,
+        Name: `6.7-Ensure-FIPS-140-2-OpenSSL-Cryptography-Is-Used`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1007,7 +1007,7 @@ echo "Check disabled. Fips-Mode is only supported on enterprise grade linux dist
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.8-Ensure-TLS-is-enabled-and-configured-correctly`,
+        Name: `6.8-Ensure-TLS-is-enabled-and-configured-correctly`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1032,7 +1032,7 @@ fi
 echo "ok. non ssl logins disabled."`,
     },
     &Collector{
-        Name: `assets/collectors/15/6.9-Ensure-the-TLSv1.0-and-TLSv1.1-Protocols-are-Disabled`,
+        Name: `6.9-Ensure-the-TLSv1.0-and-TLSv1.1-Protocols-are-Disabled`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1047,7 +1047,7 @@ fi
 echo "ok. min ssl protocol version is: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/15/7.1-Ensure-a-replication-only-user-is-created-and-used-for-streaming-replication`,
+        Name: `7.1-Ensure-a-replication-only-user-is-created-and-used-for-streaming-replication`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1062,7 +1062,7 @@ fi
 echo ok. standby user exists.`,
     },
     &Collector{
-        Name: `assets/collectors/15/7.2-Ensure-logging-of-replication-commands-is-configured`,
+        Name: `7.2-Ensure-logging-of-replication-commands-is-configured`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1077,7 +1077,7 @@ fi
 echo ok. log_replication_commands is enabled.`,
     },
     &Collector{
-        Name: `assets/collectors/15/7.3-Ensure-base-backups-are-configured-and-functional`,
+        Name: `7.3-Ensure-base-backups-are-configured-and-functional`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1094,7 +1094,7 @@ fi
 echo "ok. todays backup exists: $res."`,
     },
     &Collector{
-        Name: `assets/collectors/15/7.4-Ensure-WAL-archiving-is-configured-and-functional`,
+        Name: `7.4-Ensure-WAL-archiving-is-configured-and-functional`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1113,7 +1113,7 @@ fi
 echo "ok. WAL archiving enabled: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/15/7.5-Ensure-streaming-replication-parameters-are-configured`,
+        Name: `7.5-Ensure-streaming-replication-parameters-are-configured`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1143,7 +1143,7 @@ fi
 echo "ok user standby has rolreplication"`,
     },
     &Collector{
-        Name: `assets/collectors/15/8.1-Ensure-PostgreSQL-subdirectory-locations-are-outside-the-data-cluster`,
+        Name: `8.1-Ensure-PostgreSQL-subdirectory-locations-are-outside-the-data-cluster`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1166,7 +1166,7 @@ fail() { >&2 echo "FAIL: $*"; exit 1; }
 echo "Subdirectory relocation check disabled. The spiloimage only generates one PVC for pgdata, which contains data and logs. Only the unix user 'postgres' is able to access it, no other local unix users are present in the container. See https://github.com/zalando/spilo"`,
     },
     &Collector{
-        Name: `assets/collectors/15/8.2-Ensure-the-backup-and-restore-tool-pgBackRest-is-installed`,
+        Name: `8.2-Ensure-the-backup-and-restore-tool-pgBackRest-is-installed`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1176,7 +1176,7 @@ echo "Check disabled. We are using wal-g, not pgbackrest, which is not deployed 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/15/8.3-Ensure-miscellaneous-configuration-settings-are-correct`,
+        Name: `8.3-Ensure-miscellaneous-configuration-settings-are-correct`,
         Version: 15,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1193,7 +1193,7 @@ fi
 echo ok. test user was unable to write to /var/run/postgresql.`,
     },
     &Collector{
-        Name: `assets/collectors/16/1.1-Ensure-packages-are-obtained-from-authorized-repositories`,
+        Name: `1.1-Ensure-packages-are-obtained-from-authorized-repositories`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1222,7 +1222,7 @@ echo "Verfied PGP signing key:"
 echo "$res"`,
     },
     &Collector{
-        Name: `assets/collectors/16/1.2-Ensure-only-required-packages-are-installed`,
+        Name: `1.2-Ensure-only-required-packages-are-installed`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1232,7 +1232,7 @@ fail() { >&2 echo "FAIL: $*"; exit 1; }
 echo "We are using a Docker image with well defined packages installed. See: https://github.com/zalando/spilo"`,
     },
     &Collector{
-        Name: `assets/collectors/16/1.3-Ensure-systemd-Service-Files-Are-Enabled`,
+        Name: `1.3-Ensure-systemd-Service-Files-Are-Enabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1243,7 +1243,7 @@ echo "Check disabled. Systemd is not installed and not being used in spilo image
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/1.4-Ensure-Data-Cluster-Initialized-Successfully`,
+        Name: `1.4-Ensure-Data-Cluster-Initialized-Successfully`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1265,7 +1265,7 @@ echo "data directory permissions ok: $res"
     `,
     },
     &Collector{
-        Name: `assets/collectors/16/1.5-Ensure-the-Latest-Security-Patches-are-Applied`,
+        Name: `1.5-Ensure-the-Latest-Security-Patches-are-Applied`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1292,7 +1292,7 @@ fi
 echo have "${have/)/}" installed which matches latest available "$should"`,
     },
     &Collector{
-        Name: `assets/collectors/16/1.6-Verify-that-PGPASSWORD-is-not-set-in-Users-Profiles`,
+        Name: `1.6-Verify-that-PGPASSWORD-is-not-set-in-Users-Profiles`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1302,7 +1302,7 @@ echo "Check disabled. PGPASSWORD is set in env, which is a requirement in a kube
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/1.7-Verify-that-the-PGPASSWORD-Environment-Variable-is-not-in-use`,
+        Name: `1.7-Verify-that-the-PGPASSWORD-Environment-Variable-is-not-in-use`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1312,7 +1312,7 @@ echo "Check disabled. PGPASSWORD is set in env, which is required in a kubernete
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/2.1-Ensure-the-file-permissions-mask-is-correct`,
+        Name: `2.1-Ensure-the-file-permissions-mask-is-correct`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1331,7 +1331,7 @@ fi
 echo umask "$res" is good`,
     },
     &Collector{
-        Name: `assets/collectors/16/2.2-Ensure-extension-directory-has-appropriate-ownership-and-permissions`,
+        Name: `2.2-Ensure-extension-directory-has-appropriate-ownership-and-permissions`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1351,7 +1351,7 @@ echo extension dir permissions are ok
 echo $res`,
     },
     &Collector{
-        Name: `assets/collectors/16/2.3-Disable-PostgreSQL-Command-History`,
+        Name: `2.3-Disable-PostgreSQL-Command-History`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1362,7 +1362,7 @@ echo "Check disabled. psql is not being used by humans inside kubernetes pods. I
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/2.4-Ensure-Passwords-are-not-stored-in-the-service-file`,
+        Name: `2.4-Ensure-Passwords-are-not-stored-in-the-service-file`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1377,7 +1377,7 @@ fi
 echo "ok, no .pg_service.conf file in use"`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.10-Ensure-the-correct-Syslog-facility-is-selected`,
+        Name: `3.1.10-Ensure-the-correct-Syslog-facility-is-selected`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1387,7 +1387,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.11-Ensure-Syslog-messages-are-not-suppressed`,
+        Name: `3.1.11-Ensure-Syslog-messages-are-not-suppressed`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1398,7 +1398,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.12-Ensure-Syslog-messages-are-not-lost-due-to-size`,
+        Name: `3.1.12-Ensure-Syslog-messages-are-not-lost-due-to-size`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1409,7 +1409,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.13-Ensure-the-program-name-for-PostgreSQL-Syslog`,
+        Name: `3.1.13-Ensure-the-program-name-for-PostgreSQL-Syslog`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1420,7 +1420,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.14-Ensure-the-correct-messages-are-written-to-the-server-log`,
+        Name: `3.1.14-Ensure-the-correct-messages-are-written-to-the-server-log`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1436,7 +1436,7 @@ fi
 echo ok log_min_messages set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.15-Ensure-the-correct-SQL-statements-generating-errors-are-recorded`,
+        Name: `3.1.15-Ensure-the-correct-SQL-statements-generating-errors-are-recorded`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1453,7 +1453,7 @@ fi
 echo ok log_min_error_statement set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.16-Ensure-debug_print_parse-is-disabled`,
+        Name: `3.1.16-Ensure-debug_print_parse-is-disabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1469,7 +1469,7 @@ fi
 echo ok debug_print_parse disabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.17-Ensure-debug_print_rewritten-is-disabled`,
+        Name: `3.1.17-Ensure-debug_print_rewritten-is-disabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1485,7 +1485,7 @@ fi
 echo ok debug_print_rewritten disabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.18-Ensure-debug_print_plan-is-disabled`,
+        Name: `3.1.18-Ensure-debug_print_plan-is-disabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1501,7 +1501,7 @@ fi
 echo ok debug_print_plan disabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.19-Ensure-debug_pretty_print-is-enabled`,
+        Name: `3.1.19-Ensure-debug_pretty_print-is-enabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1517,7 +1517,7 @@ fi
 echo ok debug_pretty_print set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.20-Ensure-log_connections-is-enabled`,
+        Name: `3.1.20-Ensure-log_connections-is-enabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1533,7 +1533,7 @@ fi
 echo ok log_connections set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.21-Ensure-log_disconnections-is-enabled`,
+        Name: `3.1.21-Ensure-log_disconnections-is-enabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1549,7 +1549,7 @@ fi
 echo ok log_disconnections set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.22-Ensure-log_error_verbosity-is-set-correctly`,
+        Name: `3.1.22-Ensure-log_error_verbosity-is-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1565,7 +1565,7 @@ fi
 echo ok log_error_verbosity set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.23-Ensure-log_hostname-is-set-correctly`,
+        Name: `3.1.23-Ensure-log_hostname-is-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1581,7 +1581,7 @@ fi
 echo ok log_hostname disabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.24-Ensure-log_line_prefix-is-set-correctly`,
+        Name: `3.1.24-Ensure-log_line_prefix-is-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1597,7 +1597,7 @@ fi
 echo ok log_line_prefix set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.25-Ensure-log_statement-is-set-correctly`,
+        Name: `3.1.25-Ensure-log_statement-is-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1612,7 +1612,7 @@ fi
 echo ok log_statement set to ddl`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.26-Ensure-log_timezone-is-set-correctly`,
+        Name: `3.1.26-Ensure-log_timezone-is-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1627,7 +1627,7 @@ fi
 echo ok log_timezone set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.2-Ensure-the-log-destinations-are-set-correctly`,
+        Name: `3.1.2-Ensure-the-log-destinations-are-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1646,7 +1646,7 @@ fi
 echo ok csvlog configured`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.3-Ensure-the-logging-collector-is-enabled`,
+        Name: `3.1.3-Ensure-the-logging-collector-is-enabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1661,7 +1661,7 @@ fi
 echo ok logging_collector disabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.4-Ensure-the-log-file-destination-directory-is-set-correctly`,
+        Name: `3.1.4-Ensure-the-log-file-destination-directory-is-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1676,7 +1676,7 @@ fi
 echo ok log_directory set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.5-Ensure-the-filename-pattern-for-log-files-is-set-correctly`,
+        Name: `3.1.5-Ensure-the-filename-pattern-for-log-files-is-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1692,7 +1692,7 @@ fi
 echo ok log_filename set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.6-Ensure-the-log-file-permissions-are-set-correctly`,
+        Name: `3.1.6-Ensure-the-log-file-permissions-are-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1708,7 +1708,7 @@ fi
 echo ok log_file_mode set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.7-Ensure-log_truncate_on_rotation-is-enabled`,
+        Name: `3.1.7-Ensure-log_truncate_on_rotation-is-enabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1724,7 +1724,7 @@ fi
 echo ok log_truncate_on_rotation set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.8-Ensure-the-maximum-log-file-lifetime-is-set-correctly`,
+        Name: `3.1.8-Ensure-the-maximum-log-file-lifetime-is-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1740,7 +1740,7 @@ fi
 echo ok log_rotation_age set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.1.9-Ensure-the-maximum-log-file-size-is-set-correctly`,
+        Name: `3.1.9-Ensure-the-maximum-log-file-size-is-set-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1756,7 +1756,7 @@ fi
 echo ok log_rotation_size set`,
     },
     &Collector{
-        Name: `assets/collectors/16/3.2-Ensure-the-PostgreSQL-Audit-Extension-pgAudit-is-enabled`,
+        Name: `3.2-Ensure-the-PostgreSQL-Audit-Extension-pgAudit-is-enabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1771,7 +1771,7 @@ fi
 echo ok shared_preload_libraries contains pgaudit`,
     },
     &Collector{
-        Name: `assets/collectors/16/4.1-Ensure-Interactive-Login-is-Disabled`,
+        Name: `4.1-Ensure-Interactive-Login-is-Disabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1786,7 +1786,7 @@ fi
 echo ok postgres user cannot login`,
     },
     &Collector{
-        Name: `assets/collectors/16/4.2-Ensure-sudo-is-configured-correctly`,
+        Name: `4.2-Ensure-sudo-is-configured-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1796,7 +1796,7 @@ echo "Check disabled. Sudo is not installed in spilo images. See https://github.
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/4.3-Ensure-excessive-administrative-privileges-are-revoked`,
+        Name: `4.3-Ensure-excessive-administrative-privileges-are-revoked`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1811,7 +1811,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/16/4.4-Lock-Out-Accounts-if-Not-Currently-in-Use`,
+        Name: `4.4-Lock-Out-Accounts-if-Not-Currently-in-Use`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1822,7 +1822,7 @@ echo "Check disabled. We are the PaaS provider and as such unable to tell if a u
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/4.5-Ensure-excessive-function-privileges-are-revoked`,
+        Name: `4.5-Ensure-excessive-function-privileges-are-revoked`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1838,7 +1838,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/16/4.6-Ensure-excessive-DML-privileges-are-revoked`,
+        Name: `4.6-Ensure-excessive-DML-privileges-are-revoked`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1848,7 +1848,7 @@ echo "Check disabled. This can only be tested manually on a production instance 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/4.7-Ensure-Row-Level-Security-RLS-is-configured-correctly`,
+        Name: `4.7-Ensure-Row-Level-Security-RLS-is-configured-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1858,7 +1858,7 @@ echo "Check disabled. This can only be tested manually on a production instance 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/4.8-Ensure-the-set_user-extension-is-installed`,
+        Name: `4.8-Ensure-the-set_user-extension-is-installed`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1873,7 +1873,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/16/4.9-Make-use-of-predefined-roles`,
+        Name: `4.9-Make-use-of-predefined-roles`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1888,7 +1888,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/16/5.1-Do-Not-Specify-Passwords-in-the-Command-Line`,
+        Name: `5.1-Do-Not-Specify-Passwords-in-the-Command-Line`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1898,7 +1898,7 @@ echo "Check disabled. No interactive psql or any other sql session runs on a kub
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/5.2-Ensure-PostgreSQL-is-Bound-to-an-IP-Address`,
+        Name: `5.2-Ensure-PostgreSQL-is-Bound-to-an-IP-Address`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1909,7 +1909,7 @@ echo "Check disabled. Database runs inside a kubernetes pod. Ip address assignme
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/5.3-Ensure-login-via-local-UNIX-Domain-Socket-is-configured-correctly`,
+        Name: `5.3-Ensure-login-via-local-UNIX-Domain-Socket-is-configured-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1919,7 +1919,7 @@ echo "Check disabled. No local unix users beside 'postgres' exist in a spilo ima
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/5.4-Ensure-login-via-host-TCP-IP-Socket-is-configured-correctly`,
+        Name: `5.4-Ensure-login-via-host-TCP-IP-Socket-is-configured-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1934,7 +1934,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/16/5.5-Ensure-per-account-connection-limits-are-used`,
+        Name: `5.5-Ensure-per-account-connection-limits-are-used`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1946,7 +1946,7 @@ echo "Check disabled. Users are created by Zalando Postgres Operator. One can su
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/5.6-Ensure-password-complexity-is-configured`,
+        Name: `5.6-Ensure-password-complexity-is-configured`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1956,7 +1956,7 @@ echo "Check disabled. Customers maintain their user credentials themselfes, ther
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.10-Ensure-Weak-SSL-TLS-Ciphers-Are-Disabled`,
+        Name: `6.10-Ensure-Weak-SSL-TLS-Ciphers-Are-Disabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -1998,7 +1998,7 @@ fi
 echo "ok. only secure TLS ciphers are enabled: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.11-Ensure-the-pgcrypto-extension-is-installed-and-configured`,
+        Name: `6.11-Ensure-the-pgcrypto-extension-is-installed-and-configured`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2016,7 +2016,7 @@ fi
 
 # PVC and StorageClass are set by Makefile or ENV
 
-if [[ "$StorageClass" =~ encrypted ]]; then
+if [[ "$StorageClass" =~ encrypted|gold ]]; then
     echo "ok. PVC $PVC is encrypted: $StorageClass"
     exit
 fi
@@ -2024,7 +2024,7 @@ fi
 fail "storage class of PVC $PVC is not encrypted"`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.1-Understanding-attack-vectors-and-runtime-parameters`,
+        Name: `6.1-Understanding-attack-vectors-and-runtime-parameters`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2110,7 +2110,7 @@ fi
 echo "All settings are not at their approved values"`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.2-Ensure-backend-runtime-parameters-are-configured-correctly`,
+        Name: `6.2-Ensure-backend-runtime-parameters-are-configured-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2127,7 +2127,7 @@ fi
 echo "ok. backend runtime parameters are set correctly."`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.3-Ensure-Postmaster-Runtime-Parameters-are-Configured`,
+        Name: `6.3-Ensure-Postmaster-Runtime-Parameters-are-Configured`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2139,7 +2139,7 @@ echo "Check disabled. Postmaster settings differ on every instance and cannot be
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.4-Ensure-SIGHUP-Runtime-Parameters-are-Configured`,
+        Name: `6.4-Ensure-SIGHUP-Runtime-Parameters-are-Configured`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2151,7 +2151,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.5-Ensure-Superuser-Runtime-Parameters-are-Configured`,
+        Name: `6.5-Ensure-Superuser-Runtime-Parameters-are-Configured`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2163,7 +2163,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled"`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.6-Ensure-User-Runtime-Parameters-are-Configured`,
+        Name: `6.6-Ensure-User-Runtime-Parameters-are-Configured`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2175,7 +2175,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.7-Ensure-FIPS-140-2-OpenSSL-Cryptography-Is-Used`,
+        Name: `6.7-Ensure-FIPS-140-2-OpenSSL-Cryptography-Is-Used`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2185,7 +2185,7 @@ echo "Check disabled. Fips-Mode is only supported on enterprise grade linux dist
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.8-Ensure-TLS-is-enabled-and-configured-correctly`,
+        Name: `6.8-Ensure-TLS-is-enabled-and-configured-correctly`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2210,7 +2210,7 @@ fi
 echo "ok. non ssl logins disabled."`,
     },
     &Collector{
-        Name: `assets/collectors/16/6.9-Ensure-the-TLSv1.0-and-TLSv1.1-Protocols-are-Disabled`,
+        Name: `6.9-Ensure-the-TLSv1.0-and-TLSv1.1-Protocols-are-Disabled`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2225,7 +2225,7 @@ fi
 echo "ok. min ssl protocol version is: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/16/7.1-Ensure-a-replication-only-user-is-created-and-used-for-streaming-replication`,
+        Name: `7.1-Ensure-a-replication-only-user-is-created-and-used-for-streaming-replication`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2240,7 +2240,7 @@ fi
 echo ok. standby user exists.`,
     },
     &Collector{
-        Name: `assets/collectors/16/7.2-Ensure-logging-of-replication-commands-is-configured`,
+        Name: `7.2-Ensure-logging-of-replication-commands-is-configured`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2255,7 +2255,7 @@ fi
 echo ok. log_replication_commands is enabled.`,
     },
     &Collector{
-        Name: `assets/collectors/16/7.3-Ensure-base-backups-are-configured-and-functional`,
+        Name: `7.3-Ensure-base-backups-are-configured-and-functional`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2272,7 +2272,7 @@ fi
 echo "ok. todays backup exists: $res."`,
     },
     &Collector{
-        Name: `assets/collectors/16/7.4-Ensure-WAL-archiving-is-configured-and-functional`,
+        Name: `7.4-Ensure-WAL-archiving-is-configured-and-functional`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2291,7 +2291,7 @@ fi
 echo "ok. WAL archiving enabled: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/16/7.5-Ensure-streaming-replication-parameters-are-configured`,
+        Name: `7.5-Ensure-streaming-replication-parameters-are-configured`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2321,7 +2321,7 @@ fi
 echo "ok user standby has rolreplication"`,
     },
     &Collector{
-        Name: `assets/collectors/16/8.1-Ensure-PostgreSQL-subdirectory-locations-are-outside-the-data-cluster`,
+        Name: `8.1-Ensure-PostgreSQL-subdirectory-locations-are-outside-the-data-cluster`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2344,7 +2344,7 @@ fail() { >&2 echo "FAIL: $*"; exit 1; }
 echo "Subdirectory relocation check disabled. The spiloimage only generates one PVC for pgdata, which contains data and logs. Only the unix user 'postgres' is able to access it, no other local unix users are present in the container. See https://github.com/zalando/spilo"`,
     },
     &Collector{
-        Name: `assets/collectors/16/8.2-Ensure-the-backup-and-restore-tool-pgBackRest-is-installed`,
+        Name: `8.2-Ensure-the-backup-and-restore-tool-pgBackRest-is-installed`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2354,7 +2354,7 @@ echo "Check disabled. We are using wal-g, not pgbackrest, which is not deployed 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/16/8.3-Ensure-miscellaneous-configuration-settings-are-correct`,
+        Name: `8.3-Ensure-miscellaneous-configuration-settings-are-correct`,
         Version: 16,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2371,7 +2371,7 @@ fi
 echo ok. test user was unable to write to /var/run/postgresql.`,
     },
     &Collector{
-        Name: `assets/collectors/17/1.1-Ensure-packages-are-obtained-from-authorized-repositories`,
+        Name: `1.1-Ensure-packages-are-obtained-from-authorized-repositories`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2400,7 +2400,7 @@ echo "Verfied PGP signing key:"
 echo "$res"`,
     },
     &Collector{
-        Name: `assets/collectors/17/1.2-Ensure-only-required-packages-are-installed`,
+        Name: `1.2-Ensure-only-required-packages-are-installed`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2410,7 +2410,7 @@ fail() { >&2 echo "FAIL: $*"; exit 1; }
 echo "We are using a Docker image with well defined packages installed. See: https://github.com/zalando/spilo"`,
     },
     &Collector{
-        Name: `assets/collectors/17/1.3-Ensure-systemd-Service-Files-Are-Enabled`,
+        Name: `1.3-Ensure-systemd-Service-Files-Are-Enabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2421,7 +2421,7 @@ echo "Check disabled. Systemd is not installed and not being used in spilo image
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/1.4-Ensure-Data-Cluster-Initialized-Successfully`,
+        Name: `1.4-Ensure-Data-Cluster-Initialized-Successfully`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2443,7 +2443,7 @@ echo "data directory permissions ok: $res"
     `,
     },
     &Collector{
-        Name: `assets/collectors/17/1.5-Ensure-the-Latest-Security-Patches-are-Applied`,
+        Name: `1.5-Ensure-the-Latest-Security-Patches-are-Applied`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2470,7 +2470,7 @@ fi
 echo have "${have/)/}" installed which matches latest available "$should"`,
     },
     &Collector{
-        Name: `assets/collectors/17/1.6-Verify-that-PGPASSWORD-is-not-set-in-Users-Profiles`,
+        Name: `1.6-Verify-that-PGPASSWORD-is-not-set-in-Users-Profiles`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2480,7 +2480,7 @@ echo "Check disabled. PGPASSWORD is set in env, which is a requirement in a kube
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/1.7-Verify-that-the-PGPASSWORD-Environment-Variable-is-not-in-use`,
+        Name: `1.7-Verify-that-the-PGPASSWORD-Environment-Variable-is-not-in-use`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2490,7 +2490,7 @@ echo "Check disabled. PGPASSWORD is set in env, which is required in a kubernete
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/2.1-Ensure-the-file-permissions-mask-is-correct`,
+        Name: `2.1-Ensure-the-file-permissions-mask-is-correct`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2509,7 +2509,7 @@ fi
 echo umask "$res" is good`,
     },
     &Collector{
-        Name: `assets/collectors/17/2.2-Ensure-extension-directory-has-appropriate-ownership-and-permissions`,
+        Name: `2.2-Ensure-extension-directory-has-appropriate-ownership-and-permissions`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2529,7 +2529,7 @@ echo extension dir permissions are ok
 echo $res`,
     },
     &Collector{
-        Name: `assets/collectors/17/2.3-Disable-PostgreSQL-Command-History`,
+        Name: `2.3-Disable-PostgreSQL-Command-History`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2540,7 +2540,7 @@ echo "Check disabled. psql is not being used by humans inside kubernetes pods. I
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/2.4-Ensure-Passwords-are-not-stored-in-the-service-file`,
+        Name: `2.4-Ensure-Passwords-are-not-stored-in-the-service-file`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2555,7 +2555,7 @@ fi
 echo "ok, no .pg_service.conf file in use"`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.10-Ensure-the-correct-Syslog-facility-is-selected`,
+        Name: `3.1.10-Ensure-the-correct-Syslog-facility-is-selected`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2565,7 +2565,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.11-Ensure-Syslog-messages-are-not-suppressed`,
+        Name: `3.1.11-Ensure-Syslog-messages-are-not-suppressed`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2576,7 +2576,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.12-Ensure-Syslog-messages-are-not-lost-due-to-size`,
+        Name: `3.1.12-Ensure-Syslog-messages-are-not-lost-due-to-size`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2587,7 +2587,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.13-Ensure-the-program-name-for-PostgreSQL-Syslog`,
+        Name: `3.1.13-Ensure-the-program-name-for-PostgreSQL-Syslog`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2598,7 +2598,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.14-Ensure-the-correct-messages-are-written-to-the-server-log`,
+        Name: `3.1.14-Ensure-the-correct-messages-are-written-to-the-server-log`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2614,7 +2614,7 @@ fi
 echo ok log_min_messages set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.15-Ensure-the-correct-SQL-statements-generating-errors-are-recorded`,
+        Name: `3.1.15-Ensure-the-correct-SQL-statements-generating-errors-are-recorded`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2631,7 +2631,7 @@ fi
 echo ok log_min_error_statement set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.16-Ensure-debug_print_parse-is-disabled`,
+        Name: `3.1.16-Ensure-debug_print_parse-is-disabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2647,7 +2647,7 @@ fi
 echo ok debug_print_parse disabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.17-Ensure-debug_print_rewritten-is-disabled`,
+        Name: `3.1.17-Ensure-debug_print_rewritten-is-disabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2663,7 +2663,7 @@ fi
 echo ok debug_print_rewritten disabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.18-Ensure-debug_print_plan-is-disabled`,
+        Name: `3.1.18-Ensure-debug_print_plan-is-disabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2679,7 +2679,7 @@ fi
 echo ok debug_print_plan disabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.19-Ensure-debug_pretty_print-is-enabled`,
+        Name: `3.1.19-Ensure-debug_pretty_print-is-enabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2695,7 +2695,7 @@ fi
 echo ok debug_pretty_print set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.20-Ensure-log_connections-is-enabled`,
+        Name: `3.1.20-Ensure-log_connections-is-enabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2711,7 +2711,7 @@ fi
 echo ok log_connections set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.21-Ensure-log_disconnections-is-enabled`,
+        Name: `3.1.21-Ensure-log_disconnections-is-enabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2727,7 +2727,7 @@ fi
 echo ok log_disconnections set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.22-Ensure-log_error_verbosity-is-set-correctly`,
+        Name: `3.1.22-Ensure-log_error_verbosity-is-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2743,7 +2743,7 @@ fi
 echo ok log_error_verbosity set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.23-Ensure-log_hostname-is-set-correctly`,
+        Name: `3.1.23-Ensure-log_hostname-is-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2759,7 +2759,7 @@ fi
 echo ok log_hostname disabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.24-Ensure-log_line_prefix-is-set-correctly`,
+        Name: `3.1.24-Ensure-log_line_prefix-is-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2775,7 +2775,7 @@ fi
 echo ok log_line_prefix set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.25-Ensure-log_statement-is-set-correctly`,
+        Name: `3.1.25-Ensure-log_statement-is-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2790,7 +2790,7 @@ fi
 echo ok log_statement set to ddl`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.26-Ensure-log_timezone-is-set-correctly`,
+        Name: `3.1.26-Ensure-log_timezone-is-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2805,7 +2805,7 @@ fi
 echo ok log_timezone set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.2-Ensure-the-log-destinations-are-set-correctly`,
+        Name: `3.1.2-Ensure-the-log-destinations-are-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2824,7 +2824,7 @@ fi
 echo ok csvlog configured`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.3-Ensure-the-logging-collector-is-enabled`,
+        Name: `3.1.3-Ensure-the-logging-collector-is-enabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2839,7 +2839,7 @@ fi
 echo ok logging_collector disabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.4-Ensure-the-log-file-destination-directory-is-set-correctly`,
+        Name: `3.1.4-Ensure-the-log-file-destination-directory-is-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2854,7 +2854,7 @@ fi
 echo ok log_directory set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.5-Ensure-the-filename-pattern-for-log-files-is-set-correctly`,
+        Name: `3.1.5-Ensure-the-filename-pattern-for-log-files-is-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2870,7 +2870,7 @@ fi
 echo ok log_filename set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.6-Ensure-the-log-file-permissions-are-set-correctly`,
+        Name: `3.1.6-Ensure-the-log-file-permissions-are-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2886,7 +2886,7 @@ fi
 echo ok log_file_mode set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.7-Ensure-log_truncate_on_rotation-is-enabled`,
+        Name: `3.1.7-Ensure-log_truncate_on_rotation-is-enabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2902,7 +2902,7 @@ fi
 echo ok log_truncate_on_rotation set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.8-Ensure-the-maximum-log-file-lifetime-is-set-correctly`,
+        Name: `3.1.8-Ensure-the-maximum-log-file-lifetime-is-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2918,7 +2918,7 @@ fi
 echo ok log_rotation_age set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.1.9-Ensure-the-maximum-log-file-size-is-set-correctly`,
+        Name: `3.1.9-Ensure-the-maximum-log-file-size-is-set-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2934,7 +2934,7 @@ fi
 echo ok log_rotation_size set`,
     },
     &Collector{
-        Name: `assets/collectors/17/3.2-Ensure-the-PostgreSQL-Audit-Extension-pgAudit-is-enabled`,
+        Name: `3.2-Ensure-the-PostgreSQL-Audit-Extension-pgAudit-is-enabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2949,7 +2949,7 @@ fi
 echo ok shared_preload_libraries contains pgaudit`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.10-Ensure-all-accounts-that-can-log-in-have-passwords`,
+        Name: `4.10-Ensure-all-accounts-that-can-log-in-have-passwords`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2964,7 +2964,7 @@ fi
 echo ok, no user can login w/o password.`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.1-Ensure-Interactive-Login-is-Disabled`,
+        Name: `4.1-Ensure-Interactive-Login-is-Disabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2979,7 +2979,7 @@ fi
 echo ok postgres user cannot login`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.2-Ensure-sudo-is-configured-correctly`,
+        Name: `4.2-Ensure-sudo-is-configured-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -2989,7 +2989,7 @@ echo "Check disabled. Sudo is not installed in spilo images. See https://github.
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.3-Ensure-excessive-administrative-privileges-are-revoked`,
+        Name: `4.3-Ensure-excessive-administrative-privileges-are-revoked`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3004,7 +3004,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.4-Lock-Out-Accounts-if-Not-Currently-in-Use`,
+        Name: `4.4-Lock-Out-Accounts-if-Not-Currently-in-Use`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3015,7 +3015,7 @@ echo "Check disabled. We are the PaaS provider and as such unable to tell if a u
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.5-Ensure-excessive-function-privileges-are-revoked`,
+        Name: `4.5-Ensure-excessive-function-privileges-are-revoked`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3031,7 +3031,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.6-Ensure-excessive-DML-privileges-are-revoked`,
+        Name: `4.6-Ensure-excessive-DML-privileges-are-revoked`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3041,7 +3041,7 @@ echo "Check disabled. This can only be tested manually on a production instance 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.7-Ensure-Row-Level-Security-RLS-is-configured-correctly`,
+        Name: `4.7-Ensure-Row-Level-Security-RLS-is-configured-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3051,7 +3051,7 @@ echo "Check disabled. This can only be tested manually on a production instance 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.8-Ensure-the-set_user-extension-is-installed`,
+        Name: `4.8-Ensure-the-set_user-extension-is-installed`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3066,7 +3066,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/17/4.9-Make-use-of-predefined-roles`,
+        Name: `4.9-Make-use-of-predefined-roles`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3081,7 +3081,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/17/5.1-Do-Not-Specify-Passwords-in-the-Command-Line`,
+        Name: `5.1-Do-Not-Specify-Passwords-in-the-Command-Line`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3091,7 +3091,7 @@ echo "Check disabled. No interactive psql or any other sql session runs on a kub
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/5.2-Ensure-PostgreSQL-is-Bound-to-an-IP-Address`,
+        Name: `5.2-Ensure-PostgreSQL-is-Bound-to-an-IP-Address`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3102,7 +3102,7 @@ echo "Check disabled. Database runs inside a kubernetes pod. Ip address assignme
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/5.3-Ensure-login-via-local-UNIX-Domain-Socket-is-configured-correctly`,
+        Name: `5.3-Ensure-login-via-local-UNIX-Domain-Socket-is-configured-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3112,7 +3112,7 @@ echo "Check disabled. No local unix users beside 'postgres' exist in a spilo ima
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/5.4-Ensure-login-via-host-TCP-IP-Socket-is-configured-correctly`,
+        Name: `5.4-Ensure-login-via-host-TCP-IP-Socket-is-configured-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3127,7 +3127,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/17/5.5-Ensure-per-account-connection-limits-are-used`,
+        Name: `5.5-Ensure-per-account-connection-limits-are-used`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3139,7 +3139,7 @@ echo "Check disabled. Users are created by Zalando Postgres Operator. One can su
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/5.6-Ensure-password-complexity-is-configured`,
+        Name: `5.6-Ensure-password-complexity-is-configured`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3149,7 +3149,7 @@ echo "Check disabled. Customers maintain their user credentials themselfes, ther
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.10-Ensure-Weak-SSL-TLS-Ciphers-Are-Disabled`,
+        Name: `6.10-Ensure-Weak-SSL-TLS-Ciphers-Are-Disabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3191,7 +3191,7 @@ fi
 echo "ok. only secure TLS ciphers are enabled: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.11-Ensure-the-pgcrypto-extension-is-installed-and-configured`,
+        Name: `6.11-Ensure-the-pgcrypto-extension-is-installed-and-configured`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3209,7 +3209,7 @@ fi
 
 # PVC and StorageClass are set by Makefile or ENV
 
-if [[ "$StorageClass" =~ encrypted ]]; then
+if [[ "$StorageClass" =~ encrypted|gold ]]; then
     echo "ok. PVC $PVC is encrypted: $StorageClass"
     exit
 fi
@@ -3217,7 +3217,7 @@ fi
 fail "storage class of PVC $PVC is not encrypted"`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.1-Understanding-attack-vectors-and-runtime-parameters`,
+        Name: `6.1-Understanding-attack-vectors-and-runtime-parameters`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3303,7 +3303,7 @@ fi
 echo "All settings are not at their approved values"`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.2-Ensure-backend-runtime-parameters-are-configured-correctly`,
+        Name: `6.2-Ensure-backend-runtime-parameters-are-configured-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3320,7 +3320,7 @@ fi
 echo "ok. backend runtime parameters are set correctly."`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.3-Ensure-Postmaster-Runtime-Parameters-are-Configured`,
+        Name: `6.3-Ensure-Postmaster-Runtime-Parameters-are-Configured`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3332,7 +3332,7 @@ echo "Check disabled. Postmaster settings differ on every instance and cannot be
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.4-Ensure-SIGHUP-Runtime-Parameters-are-Configured`,
+        Name: `6.4-Ensure-SIGHUP-Runtime-Parameters-are-Configured`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3344,7 +3344,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.5-Ensure-Superuser-Runtime-Parameters-are-Configured`,
+        Name: `6.5-Ensure-Superuser-Runtime-Parameters-are-Configured`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3356,7 +3356,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled"`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.6-Ensure-User-Runtime-Parameters-are-Configured`,
+        Name: `6.6-Ensure-User-Runtime-Parameters-are-Configured`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3368,7 +3368,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.7-Ensure-FIPS-140-2-OpenSSL-Cryptography-Is-Used`,
+        Name: `6.7-Ensure-FIPS-140-2-OpenSSL-Cryptography-Is-Used`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3378,7 +3378,7 @@ echo "Check disabled. Fips-Mode is only supported on enterprise grade linux dist
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.8-Ensure-TLS-is-enabled-and-configured-correctly`,
+        Name: `6.8-Ensure-TLS-is-enabled-and-configured-correctly`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3403,7 +3403,7 @@ fi
 echo "ok. non ssl logins disabled."`,
     },
     &Collector{
-        Name: `assets/collectors/17/6.9-Ensure-the-TLSv1.0-and-TLSv1.1-Protocols-are-Disabled`,
+        Name: `6.9-Ensure-the-TLSv1.0-and-TLSv1.1-Protocols-are-Disabled`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3418,7 +3418,7 @@ fi
 echo "ok. min ssl protocol version is: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/17/7.1-Ensure-a-replication-only-user-is-created-and-used-for-streaming-replication`,
+        Name: `7.1-Ensure-a-replication-only-user-is-created-and-used-for-streaming-replication`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3433,7 +3433,7 @@ fi
 echo ok. standby user exists.`,
     },
     &Collector{
-        Name: `assets/collectors/17/7.2-Ensure-logging-of-replication-commands-is-configured`,
+        Name: `7.2-Ensure-logging-of-replication-commands-is-configured`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3448,7 +3448,7 @@ fi
 echo ok. log_replication_commands is enabled.`,
     },
     &Collector{
-        Name: `assets/collectors/17/7.3-Ensure-base-backups-are-configured-and-functional`,
+        Name: `7.3-Ensure-base-backups-are-configured-and-functional`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3465,7 +3465,7 @@ fi
 echo "ok. todays backup exists: $res."`,
     },
     &Collector{
-        Name: `assets/collectors/17/7.4-Ensure-WAL-archiving-is-configured-and-functional`,
+        Name: `7.4-Ensure-WAL-archiving-is-configured-and-functional`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3484,7 +3484,7 @@ fi
 echo "ok. WAL archiving enabled: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/17/7.5-Ensure-streaming-replication-parameters-are-configured`,
+        Name: `7.5-Ensure-streaming-replication-parameters-are-configured`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3514,7 +3514,7 @@ fi
 echo "ok user standby has rolreplication"`,
     },
     &Collector{
-        Name: `assets/collectors/17/8.1-Ensure-PostgreSQL-subdirectory-locations-are-outside-the-data-cluster`,
+        Name: `8.1-Ensure-PostgreSQL-subdirectory-locations-are-outside-the-data-cluster`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3537,7 +3537,7 @@ fail() { >&2 echo "FAIL: $*"; exit 1; }
 echo "Subdirectory relocation check disabled. The spiloimage only generates one PVC for pgdata, which contains data and logs. Only the unix user 'postgres' is able to access it, no other local unix users are present in the container. See https://github.com/zalando/spilo"`,
     },
     &Collector{
-        Name: `assets/collectors/17/8.2-Ensure-the-backup-and-restore-tool-pgBackRest-is-installed`,
+        Name: `8.2-Ensure-the-backup-and-restore-tool-pgBackRest-is-installed`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3547,7 +3547,7 @@ echo "Check disabled. We are using wal-g, not pgbackrest, which is not deployed 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/17/8.3-Ensure-miscellaneous-configuration-settings-are-correct`,
+        Name: `8.3-Ensure-miscellaneous-configuration-settings-are-correct`,
         Version: 17,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3564,7 +3564,7 @@ fi
 echo ok. test user was unable to write to /var/run/postgresql.`,
     },
     &Collector{
-        Name: `assets/collectors/18/1.1-Ensure-packages-are-obtained-from-authorized-repositories`,
+        Name: `1.1-Ensure-packages-are-obtained-from-authorized-repositories`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3593,7 +3593,7 @@ echo "Verfied PGP signing key:"
 echo "$res"`,
     },
     &Collector{
-        Name: `assets/collectors/18/1.2-Ensure-only-required-packages-are-installed`,
+        Name: `1.2-Ensure-only-required-packages-are-installed`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3603,7 +3603,7 @@ fail() { >&2 echo "FAIL: $*"; exit 1; }
 echo "We are using a Docker image with well defined packages installed. See: https://github.com/zalando/spilo"`,
     },
     &Collector{
-        Name: `assets/collectors/18/1.3-Ensure-systemd-Service-Files-Are-Enabled`,
+        Name: `1.3-Ensure-systemd-Service-Files-Are-Enabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3614,7 +3614,7 @@ echo "Check disabled. Systemd is not installed and not being used in spilo image
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/1.4-Ensure-Data-Cluster-Initialized-Successfully`,
+        Name: `1.4-Ensure-Data-Cluster-Initialized-Successfully`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3636,7 +3636,7 @@ echo "data directory permissions ok: $res"
     `,
     },
     &Collector{
-        Name: `assets/collectors/18/1.5-Ensure-the-Latest-Security-Patches-are-Applied`,
+        Name: `1.5-Ensure-the-Latest-Security-Patches-are-Applied`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3663,7 +3663,7 @@ fi
 echo have "${have/)/}" installed which matches latest available "$should"`,
     },
     &Collector{
-        Name: `assets/collectors/18/1.6-Verify-that-PGPASSWORD-is-not-set-in-Users-Profiles`,
+        Name: `1.6-Verify-that-PGPASSWORD-is-not-set-in-Users-Profiles`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3673,7 +3673,7 @@ echo "Check disabled. PGPASSWORD is set in env, which is a requirement in a kube
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/1.7-Verify-that-the-PGPASSWORD-Environment-Variable-is-not-in-use`,
+        Name: `1.7-Verify-that-the-PGPASSWORD-Environment-Variable-is-not-in-use`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3683,7 +3683,7 @@ echo "Check disabled. PGPASSWORD is set in env, which is required in a kubernete
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/2.1-Ensure-the-file-permissions-mask-is-correct`,
+        Name: `2.1-Ensure-the-file-permissions-mask-is-correct`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3702,7 +3702,7 @@ fi
 echo umask "$res" is good`,
     },
     &Collector{
-        Name: `assets/collectors/18/2.2-Ensure-extension-directory-has-appropriate-ownership-and-permissions`,
+        Name: `2.2-Ensure-extension-directory-has-appropriate-ownership-and-permissions`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3722,7 +3722,7 @@ echo extension dir permissions are ok
 echo $res`,
     },
     &Collector{
-        Name: `assets/collectors/18/2.3-Disable-PostgreSQL-Command-History`,
+        Name: `2.3-Disable-PostgreSQL-Command-History`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3733,7 +3733,7 @@ echo "Check disabled. psql is not being used by humans inside kubernetes pods. I
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/2.4-Ensure-Passwords-are-not-stored-in-the-service-file`,
+        Name: `2.4-Ensure-Passwords-are-not-stored-in-the-service-file`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3748,7 +3748,7 @@ fi
 echo "ok, no .pg_service.conf file in use"`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.10-Ensure-the-correct-Syslog-facility-is-selected`,
+        Name: `3.1.10-Ensure-the-correct-Syslog-facility-is-selected`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3758,7 +3758,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.11-Ensure-Syslog-messages-are-not-suppressed`,
+        Name: `3.1.11-Ensure-Syslog-messages-are-not-suppressed`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3769,7 +3769,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.12-Ensure-Syslog-messages-are-not-lost-due-to-size`,
+        Name: `3.1.12-Ensure-Syslog-messages-are-not-lost-due-to-size`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3780,7 +3780,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.13-Ensure-the-program-name-for-PostgreSQL-Syslog`,
+        Name: `3.1.13-Ensure-the-program-name-for-PostgreSQL-Syslog`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3791,7 +3791,7 @@ echo "Check disabled. Syslog is not being used inside the postgres kubernetes po
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.14-Ensure-the-correct-messages-are-written-to-the-server-log`,
+        Name: `3.1.14-Ensure-the-correct-messages-are-written-to-the-server-log`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3807,7 +3807,7 @@ fi
 echo ok log_min_messages set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.15-Ensure-the-correct-SQL-statements-generating-errors-are-recorded`,
+        Name: `3.1.15-Ensure-the-correct-SQL-statements-generating-errors-are-recorded`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3824,7 +3824,7 @@ fi
 echo ok log_min_error_statement set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.16-Ensure-debug_print_parse-is-disabled`,
+        Name: `3.1.16-Ensure-debug_print_parse-is-disabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3840,7 +3840,7 @@ fi
 echo ok debug_print_parse disabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.17-Ensure-debug_print_rewritten-is-disabled`,
+        Name: `3.1.17-Ensure-debug_print_rewritten-is-disabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3856,7 +3856,7 @@ fi
 echo ok debug_print_rewritten disabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.18-Ensure-debug_print_plan-is-disabled`,
+        Name: `3.1.18-Ensure-debug_print_plan-is-disabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3872,7 +3872,7 @@ fi
 echo ok debug_print_plan disabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.19-Ensure-debug_pretty_print-is-enabled`,
+        Name: `3.1.19-Ensure-debug_pretty_print-is-enabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3888,7 +3888,7 @@ fi
 echo ok debug_pretty_print set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.20-Ensure-log_connections-is-enabled`,
+        Name: `3.1.20-Ensure-log_connections-is-enabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3904,7 +3904,7 @@ fi
 echo ok log_connections set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.21-Ensure-log_disconnections-is-enabled`,
+        Name: `3.1.21-Ensure-log_disconnections-is-enabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3920,7 +3920,7 @@ fi
 echo ok log_disconnections set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.22-Ensure-log_error_verbosity-is-set-correctly`,
+        Name: `3.1.22-Ensure-log_error_verbosity-is-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3936,7 +3936,7 @@ fi
 echo ok log_error_verbosity set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.23-Ensure-log_hostname-is-set-correctly`,
+        Name: `3.1.23-Ensure-log_hostname-is-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3952,7 +3952,7 @@ fi
 echo ok log_hostname disabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.24-Ensure-log_line_prefix-is-set-correctly`,
+        Name: `3.1.24-Ensure-log_line_prefix-is-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3968,7 +3968,7 @@ fi
 echo ok log_line_prefix set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.25-Ensure-log_statement-is-set-correctly`,
+        Name: `3.1.25-Ensure-log_statement-is-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3983,7 +3983,7 @@ fi
 echo ok log_statement set to ddl`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.26-Ensure-log_timezone-is-set-correctly`,
+        Name: `3.1.26-Ensure-log_timezone-is-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -3998,7 +3998,7 @@ fi
 echo ok log_timezone set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.2-Ensure-the-log-destinations-are-set-correctly`,
+        Name: `3.1.2-Ensure-the-log-destinations-are-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4017,7 +4017,7 @@ fi
 echo ok csvlog configured`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.3-Ensure-the-logging-collector-is-enabled`,
+        Name: `3.1.3-Ensure-the-logging-collector-is-enabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4032,7 +4032,7 @@ fi
 echo ok logging_collector disabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.4-Ensure-the-log-file-destination-directory-is-set-correctly`,
+        Name: `3.1.4-Ensure-the-log-file-destination-directory-is-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4047,7 +4047,7 @@ fi
 echo ok log_directory set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.5-Ensure-the-filename-pattern-for-log-files-is-set-correctly`,
+        Name: `3.1.5-Ensure-the-filename-pattern-for-log-files-is-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4063,7 +4063,7 @@ fi
 echo ok log_filename set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.6-Ensure-the-log-file-permissions-are-set-correctly`,
+        Name: `3.1.6-Ensure-the-log-file-permissions-are-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4079,7 +4079,7 @@ fi
 echo ok log_file_mode set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.7-Ensure-log_truncate_on_rotation-is-enabled`,
+        Name: `3.1.7-Ensure-log_truncate_on_rotation-is-enabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4095,7 +4095,7 @@ fi
 echo ok log_truncate_on_rotation set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.8-Ensure-the-maximum-log-file-lifetime-is-set-correctly`,
+        Name: `3.1.8-Ensure-the-maximum-log-file-lifetime-is-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4111,7 +4111,7 @@ fi
 echo ok log_rotation_age set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.1.9-Ensure-the-maximum-log-file-size-is-set-correctly`,
+        Name: `3.1.9-Ensure-the-maximum-log-file-size-is-set-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4127,7 +4127,7 @@ fi
 echo ok log_rotation_size set`,
     },
     &Collector{
-        Name: `assets/collectors/18/3.2-Ensure-the-PostgreSQL-Audit-Extension-pgAudit-is-enabled`,
+        Name: `3.2-Ensure-the-PostgreSQL-Audit-Extension-pgAudit-is-enabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4142,7 +4142,7 @@ fi
 echo ok shared_preload_libraries contains pgaudit`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.10-Ensure-all-accounts-that-can-log-in-have-passwords`,
+        Name: `4.10-Ensure-all-accounts-that-can-log-in-have-passwords`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4157,7 +4157,7 @@ fi
 echo ok, no user can login w/o password.`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.1-Ensure-Interactive-Login-is-Disabled`,
+        Name: `4.1-Ensure-Interactive-Login-is-Disabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4172,7 +4172,7 @@ fi
 echo ok postgres user cannot login`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.2-Ensure-sudo-is-configured-correctly`,
+        Name: `4.2-Ensure-sudo-is-configured-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4182,7 +4182,7 @@ echo "Check disabled. Sudo is not installed in spilo images. See https://github.
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.3-Ensure-excessive-administrative-privileges-are-revoked`,
+        Name: `4.3-Ensure-excessive-administrative-privileges-are-revoked`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4197,7 +4197,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.4-Lock-Out-Accounts-if-Not-Currently-in-Use`,
+        Name: `4.4-Lock-Out-Accounts-if-Not-Currently-in-Use`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4208,7 +4208,7 @@ echo "Check disabled. We are the PaaS provider and as such unable to tell if a u
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.5-Ensure-excessive-function-privileges-are-revoked`,
+        Name: `4.5-Ensure-excessive-function-privileges-are-revoked`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4224,7 +4224,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.6-Ensure-excessive-DML-privileges-are-revoked`,
+        Name: `4.6-Ensure-excessive-DML-privileges-are-revoked`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4234,7 +4234,7 @@ echo "Check disabled. This can only be tested manually on a production instance 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.7-Ensure-Row-Level-Security-RLS-is-configured-correctly`,
+        Name: `4.7-Ensure-Row-Level-Security-RLS-is-configured-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4244,7 +4244,7 @@ echo "Check disabled. This can only be tested manually on a production instance 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.8-Ensure-the-set_user-extension-is-installed`,
+        Name: `4.8-Ensure-the-set_user-extension-is-installed`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4259,7 +4259,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/18/4.9-Make-use-of-predefined-roles`,
+        Name: `4.9-Make-use-of-predefined-roles`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4274,7 +4274,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/18/5.1-Do-Not-Specify-Passwords-in-the-Command-Line`,
+        Name: `5.1-Do-Not-Specify-Passwords-in-the-Command-Line`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4284,7 +4284,7 @@ echo "Check disabled. No interactive psql or any other sql session runs on a kub
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/5.2-Ensure-PostgreSQL-is-Bound-to-an-IP-Address`,
+        Name: `5.2-Ensure-PostgreSQL-is-Bound-to-an-IP-Address`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4295,7 +4295,7 @@ echo "Check disabled. Database runs inside a kubernetes pod. Ip address assignme
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/5.3-Ensure-login-via-local-UNIX-Domain-Socket-is-configured-correctly`,
+        Name: `5.3-Ensure-login-via-local-UNIX-Domain-Socket-is-configured-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4305,7 +4305,7 @@ echo "Check disabled. No local unix users beside 'postgres' exist in a spilo ima
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/5.4-Ensure-login-via-host-TCP-IP-Socket-is-configured-correctly`,
+        Name: `5.4-Ensure-login-via-host-TCP-IP-Socket-is-configured-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4320,7 +4320,7 @@ fi
 echo ok`,
     },
     &Collector{
-        Name: `assets/collectors/18/5.5-Ensure-per-account-connection-limits-are-used`,
+        Name: `5.5-Ensure-per-account-connection-limits-are-used`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4332,7 +4332,7 @@ echo "Check disabled. Users are created by Zalando Postgres Operator. One can su
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/5.6-Ensure-password-complexity-is-configured`,
+        Name: `5.6-Ensure-password-complexity-is-configured`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4342,7 +4342,7 @@ echo "Check disabled. Customers maintain their user credentials themselfes, ther
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.10-Ensure-Weak-SSL-TLS-Ciphers-Are-Disabled`,
+        Name: `6.10-Ensure-Weak-SSL-TLS-Ciphers-Are-Disabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4384,7 +4384,7 @@ fi
 echo "ok. only secure TLS ciphers are enabled: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.11-Ensure-the-pgcrypto-extension-is-installed-and-configured`,
+        Name: `6.11-Ensure-the-pgcrypto-extension-is-installed-and-configured`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4402,7 +4402,7 @@ fi
 
 # PVC and StorageClass are set by Makefile or ENV
 
-if [[ "$StorageClass" =~ encrypted ]]; then
+if [[ "$StorageClass" =~ encrypted|gold ]]; then
     echo "ok. PVC $PVC is encrypted: $StorageClass"
     exit
 fi
@@ -4410,7 +4410,7 @@ fi
 fail "storage class of PVC $PVC is not encrypted"`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.1-Understanding-attack-vectors-and-runtime-parameters`,
+        Name: `6.1-Understanding-attack-vectors-and-runtime-parameters`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4496,7 +4496,7 @@ fi
 echo "All settings are not at their approved values"`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.2-Ensure-backend-runtime-parameters-are-configured-correctly`,
+        Name: `6.2-Ensure-backend-runtime-parameters-are-configured-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4513,7 +4513,7 @@ fi
 echo "ok. backend runtime parameters are set correctly."`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.3-Ensure-Postmaster-Runtime-Parameters-are-Configured`,
+        Name: `6.3-Ensure-Postmaster-Runtime-Parameters-are-Configured`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4525,7 +4525,7 @@ echo "Check disabled. Postmaster settings differ on every instance and cannot be
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.4-Ensure-SIGHUP-Runtime-Parameters-are-Configured`,
+        Name: `6.4-Ensure-SIGHUP-Runtime-Parameters-are-Configured`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4537,7 +4537,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.5-Ensure-Superuser-Runtime-Parameters-are-Configured`,
+        Name: `6.5-Ensure-Superuser-Runtime-Parameters-are-Configured`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4549,7 +4549,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled"`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.6-Ensure-User-Runtime-Parameters-are-Configured`,
+        Name: `6.6-Ensure-User-Runtime-Parameters-are-Configured`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4561,7 +4561,7 @@ echo "Check disabled. Postgres settings are configured via die Zalando custom re
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.7-Ensure-FIPS-140-2-OpenSSL-Cryptography-Is-Used`,
+        Name: `6.7-Ensure-FIPS-140-2-OpenSSL-Cryptography-Is-Used`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4571,7 +4571,7 @@ echo "Check disabled. Fips-Mode is only supported on enterprise grade linux dist
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.8-Ensure-TLS-is-enabled-and-configured-correctly`,
+        Name: `6.8-Ensure-TLS-is-enabled-and-configured-correctly`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4596,7 +4596,7 @@ fi
 echo "ok. non ssl logins disabled."`,
     },
     &Collector{
-        Name: `assets/collectors/18/6.9-Ensure-the-TLSv1.0-and-TLSv1.1-Protocols-are-Disabled`,
+        Name: `6.9-Ensure-the-TLSv1.0-and-TLSv1.1-Protocols-are-Disabled`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4611,7 +4611,7 @@ fi
 echo "ok. min ssl protocol version is: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/18/7.1-Ensure-a-replication-only-user-is-created-and-used-for-streaming-replication`,
+        Name: `7.1-Ensure-a-replication-only-user-is-created-and-used-for-streaming-replication`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4626,7 +4626,7 @@ fi
 echo ok. standby user exists.`,
     },
     &Collector{
-        Name: `assets/collectors/18/7.2-Ensure-logging-of-replication-commands-is-configured`,
+        Name: `7.2-Ensure-logging-of-replication-commands-is-configured`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4641,7 +4641,7 @@ fi
 echo ok. log_replication_commands is enabled.`,
     },
     &Collector{
-        Name: `assets/collectors/18/7.3-Ensure-base-backups-are-configured-and-functional`,
+        Name: `7.3-Ensure-base-backups-are-configured-and-functional`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4658,7 +4658,7 @@ fi
 echo "ok. todays backup exists: $res."`,
     },
     &Collector{
-        Name: `assets/collectors/18/7.4-Ensure-WAL-archiving-is-configured-and-functional`,
+        Name: `7.4-Ensure-WAL-archiving-is-configured-and-functional`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4677,7 +4677,7 @@ fi
 echo "ok. WAL archiving enabled: $res"`,
     },
     &Collector{
-        Name: `assets/collectors/18/7.5-Ensure-streaming-replication-parameters-are-configured`,
+        Name: `7.5-Ensure-streaming-replication-parameters-are-configured`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4707,7 +4707,7 @@ fi
 echo "ok user standby has rolreplication"`,
     },
     &Collector{
-        Name: `assets/collectors/18/8.1-Ensure-PostgreSQL-subdirectory-locations-are-outside-the-data-cluster`,
+        Name: `8.1-Ensure-PostgreSQL-subdirectory-locations-are-outside-the-data-cluster`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4730,7 +4730,7 @@ fail() { >&2 echo "FAIL: $*"; exit 1; }
 echo "Subdirectory relocation check disabled. The spiloimage only generates one PVC for pgdata, which contains data and logs. Only the unix user 'postgres' is able to access it, no other local unix users are present in the container. See https://github.com/zalando/spilo"`,
     },
     &Collector{
-        Name: `assets/collectors/18/8.2-Ensure-the-backup-and-restore-tool-pgBackRest-is-installed`,
+        Name: `8.2-Ensure-the-backup-and-restore-tool-pgBackRest-is-installed`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }
@@ -4740,7 +4740,7 @@ echo "Check disabled. We are using wal-g, not pgbackrest, which is not deployed 
 exit $ExitDisabled`,
     },
     &Collector{
-        Name: `assets/collectors/18/8.3-Ensure-miscellaneous-configuration-settings-are-correct`,
+        Name: `8.3-Ensure-miscellaneous-configuration-settings-are-correct`,
         Version: 18,
         Code: `
 fail() { >&2 echo "FAIL: $*"; exit 1; }

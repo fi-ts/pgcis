@@ -27,6 +27,7 @@ for dir in assets/collectors/[0-9]*; do
     for file in "${dir}"/*.bash; do
         echo "processing version $version => $file"
         name=${file//.bash}
+        name=${name##*/}
 
         # clean up the script so that it can run unaltered within a postgres container
         code=$(echo; \
