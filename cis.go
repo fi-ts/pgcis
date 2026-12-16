@@ -17,7 +17,7 @@ const (
 	// this particular test is not applicable/disabled
 	ExitDisabled = 42
 
-	VERSION = "v0.0.6"
+	VERSION = "v0.0.7"
 )
 
 // Res stores result template strings to be used for rendering
@@ -35,6 +35,16 @@ type Cis struct {
 	results    Res
 }
 
+// UnsupportedVersionError will  be thrown  when a  CIS report  for an
+// unsupported version is being requested.
+type UnsupportedVersionError struct {
+	version int
+}
+
+func (e *UnsupportedVersionError) Error() string {
+	return fmt.Sprintf("version %d is not supported", e.version)
+}
+
 // NewCis  returns a  new  Cis  object. Do  not  reuse  it on  another
 // instance, create a new one for every version.
 //
@@ -42,6 +52,11 @@ type Cis struct {
 // version is the major postgres version under test
 // ns is the namespace of the instance under test
 func NewCis(client *Client, version int, ns string) (*Cis, error) {
+	_, ok := cisVersions[version]
+	if !ok {
+		return nil, &UnsupportedVersionError{version: version}
+	}
+
 	return &Cis{
 		client:     client,
 		version:    version,
