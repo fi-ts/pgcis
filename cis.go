@@ -17,7 +17,7 @@ const (
 	// this particular test is not applicable/disabled
 	ExitDisabled = 42
 
-	VERSION = "v0.0.8"
+	VERSION = "v0.0.9"
 )
 
 // Res stores result template strings to be used for rendering

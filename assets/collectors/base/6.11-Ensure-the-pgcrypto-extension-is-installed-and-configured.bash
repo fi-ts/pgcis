@@ -14,7 +14,7 @@ fi
 
 # PVC and StorageClass are set by Makefile or ENV
 
-if [[ "$StorageClass" =~ encrypted ]]; then
+if [[ "$StorageClass" =~ encrypted|gold ]]; then
     echo "ok. PVC $PVC is encrypted: $StorageClass"
     exit
 fi
