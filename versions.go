@@ -13,3 +13,9 @@ var (
 		18: "v1.0.1",
 	}
 )
+
+// VersionSupported returns if a postgres version is supported
+func VersionSupported(v int) bool {
+	_, ok := cisVersions[v]
+	return ok
+}
