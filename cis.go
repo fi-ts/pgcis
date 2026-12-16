@@ -17,7 +17,7 @@ const (
 	// this particular test is not applicable/disabled
 	ExitDisabled = 42
 
-	VERSION = "v0.0.9"
+	VERSION = "v0.0.10"
 )
 
 // Res stores result template strings to be used for rendering
@@ -182,6 +182,11 @@ func (c *Cis) RenderBenchmark(outputdir string) (string, string, error) {
 	}
 
 	return renderer.Output, renderer.PDF, nil
+}
+
+// GetStats returns cis benchmark statistics data
+func (c *Cis) GetStats() *colevi.Stats {
+	return c.runner.GetStats()
 }
 
 func title(t string) string {
