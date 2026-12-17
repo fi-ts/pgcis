@@ -17,7 +17,7 @@ const (
 	// this particular test is not applicable/disabled
 	ExitDisabled = 42
 
-	VERSION = "v0.0.9"
+	VERSION = "v0.0.10"
 )
 
 // Res stores result template strings to be used for rendering
@@ -33,6 +33,7 @@ type Cis struct {
 	cisversion string
 	ns         string
 	results    Res
+	ignoreP    func(string) bool
 }
 
 // UnsupportedVersionError will  be thrown  when a  CIS report  for an
@@ -64,6 +65,15 @@ func NewCis(client *Client, version int, ns string) (*Cis, error) {
 		cisversion: cisVersions[version],
 		results:    Res{pass: "passed", fail: "failed", dis: "not applicable"},
 	}, nil
+}
+
+// WithIgnoreP allows you  to setup a func to  ignore certain benchmark
+// checks.  The func will be called with the names of each check after
+// collection is done.
+func (c *Cis) WithIgnoreP(f func(name string) bool) *Cis {
+	c.ignoreP = f
+
+	return c
 }
 
 // RunBenchmark executes the benchmark  check collector scripts on the
@@ -119,6 +129,10 @@ func (c *Cis) RunBenchmark() error {
 			},
 		).
 		WithResultStrings("passed", "failed")
+
+	if c.ignoreP != nil {
+		c.runner.WithIgnoreP(c.ignoreP)
+	}
 
 	c.runner.Execute()
 
@@ -182,6 +196,11 @@ func (c *Cis) RenderBenchmark(outputdir string) (string, string, error) {
 	}
 
 	return renderer.Output, renderer.PDF, nil
+}
+
+// GetStats returns cis benchmark statistics data
+func (c *Cis) GetStats() *colevi.Stats {
+	return c.runner.GetStats()
 }
 
 func title(t string) string {

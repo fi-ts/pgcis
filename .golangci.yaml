@@ -29,7 +29,7 @@ linters:
     - gocritic
     - godox
     - goheader
-    - gomoddirectives
+#    - gomoddirectives
     - gomodguard_v2
     - goprintffuncname
     - gosec

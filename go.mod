@@ -1,14 +1,16 @@
 module github.com/fi-ts/pgcis
 
-go 1.27
+go 1.27.0
 
 require (
-	github.com/fi-ts/colevi v1.0.9
+	github.com/fi-ts/colevi v1.0.10
 	github.com/go-analyze/charts v0.6.4
 	k8s.io/api v0.35.1
 	k8s.io/apimachinery v0.35.1
 	k8s.io/client-go v0.35.1
 )
+
+//replace github.com/fi-ts/colevi => ../colevi
 
 require (
 	github.com/davecgh/go-spew v1.1.1 // indirect
