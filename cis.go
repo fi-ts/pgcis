@@ -52,8 +52,7 @@ func (e *UnsupportedVersionError) Error() string {
 // client stores the kubernetes client config and rest config, create it yourself
 // version is the major postgres version under test
 // ns is the namespace of the instance under test
-// ignores is a list of regexes to ignore certain benchmark tests matching their names
-func NewCis(client *Client, version int, ns string, ignores []string) (*Cis, error) {
+func NewCis(client *Client, version int, ns string) (*Cis, error) {
 	_, ok := cisVersions[version]
 	if !ok {
 		return nil, &UnsupportedVersionError{version: version}
