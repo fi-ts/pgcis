@@ -12,6 +12,8 @@ github.com/emicklei/go-restful/v3 v3.12.2 h1:DhwDP0vY3k8ZzE0RunuJy8GhNpPL6zqLkDf
 github.com/emicklei/go-restful/v3 v3.12.2/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
 github.com/fi-ts/colevi v1.0.9 h1:3LbWIpLrS9S/1+6/9i3+PheyXAashF6rai8CgAeP1BM=
 github.com/fi-ts/colevi v1.0.9/go.mod h1:ZWDqidcp3MwvBSK8t4pieQeOxY4vquY0Z3ELk0voq6E=
+github.com/fi-ts/colevi v1.0.10 h1:k0v2BqJJVsksnQhNk+EdaxG9w6mz55WugBe2tiTkahs=
+github.com/fi-ts/colevi v1.0.10/go.mod h1:1YwrThdCmDUJb45QOvZlpw0dtn/01nYwpghAfdnZj6c=
 github.com/fxamacker/cbor/v2 v2.9.0 h1:NpKPmjDBgUfBms6tr6JZkTHtfFGcMKsw3eGcmD/sapM=
 github.com/fxamacker/cbor/v2 v2.9.0/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj23V5ytsSxQ=
 github.com/go-analyze/bulk v0.1.6 h1:D5v1mcSk3EaMuYEZZ0nPysqI/GWuP6RkvBLro4ZLuAM=
