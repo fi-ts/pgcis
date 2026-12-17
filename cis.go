@@ -33,7 +33,7 @@ type Cis struct {
 	cisversion string
 	ns         string
 	results    Res
-	ignores    []string
+	ignoreP    func(string) bool
 }
 
 // UnsupportedVersionError will  be thrown  when a  CIS report  for an
@@ -64,9 +64,17 @@ func NewCis(client *Client, version int, ns string, ignores []string) (*Cis, err
 		version:    version,
 		ns:         ns,
 		cisversion: cisVersions[version],
-		ignores:    ignores,
 		results:    Res{pass: "passed", fail: "failed", dis: "not applicable"},
 	}, nil
+}
+
+// WithIgnoreP allows you  to setup a func to  ignore certain benchmark
+// checks.  The func will be called with the names of each check after
+// collection is done.
+func (c *Cis) WithIgnoreP(f func(name string) bool) *Cis {
+	c.ignoreP = f
+
+	return c
 }
 
 // RunBenchmark executes the benchmark  check collector scripts on the
@@ -113,7 +121,6 @@ func (c *Cis) RunBenchmark() error {
 
 	c.runner = colevi.NewRunner().
 		WithCollectors(collectors).
-		WithIgnoreList(c.ignores).
 		WithEnv(
 			[]string{
 				"PostgreSQLVersion=" + strconv.Itoa(c.version),
@@ -123,6 +130,10 @@ func (c *Cis) RunBenchmark() error {
 			},
 		).
 		WithResultStrings("passed", "failed")
+
+	if c.ignoreP != nil {
+		c.runner.WithIgnoreP(c.ignoreP)
+	}
 
 	c.runner.Execute()
 
