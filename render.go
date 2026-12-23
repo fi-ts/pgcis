@@ -23,6 +23,7 @@ type Renderer struct {
 	source     string // compiled typst file
 	Output     string // tmp typst output
 	PDF        string // pdf output after typst rendering
+	JSON       string // json output after json rendering
 }
 
 // NewRenderer returns a new Renderer. values of the env arg
@@ -45,6 +46,7 @@ func NewRenderer(template string, run *colevi.Runner, env map[string]string, cis
 	return r, nil
 }
 
+// GetTemplate processes the go typst template and fills it with the benchmark results
 func (r *Renderer) GetTemplate(raw string) (string, error) {
 	tmpl := tpl.New("template")
 
@@ -63,6 +65,7 @@ func (r *Renderer) GetTemplate(raw string) (string, error) {
 	return buf.String(), nil
 }
 
+// Render renders the benchmark results into a PDF file
 func (r *Renderer) Render(outputdir string) error {
 	typstfile := "generated.typ"
 
