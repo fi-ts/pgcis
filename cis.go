@@ -46,6 +46,11 @@ func (e *UnsupportedVersionError) Error() string {
 	return fmt.Sprintf("version %d is not supported", e.version)
 }
 
+// RenderResult stores output of RenderBenchmark()
+type RenderResult struct {
+	Output, PdfFile, JsonFile string
+}
+
 // NewCis  returns a  new  Cis  object. Do  not  reuse  it on  another
 // instance, create a new one for every version.
 //
@@ -156,7 +161,9 @@ func (c *Cis) RunBenchmark() error {
 
 // RenderBenchmark renders the  benchmark results into a  PDF file. It
 // uses a golang template tpl as input and renders it using typst.
-func (c *Cis) RenderBenchmark(outputdir string) (string, string, error) {
+func (c *Cis) RenderBenchmark(outputdir string) (RenderResult, error) {
+	res := RenderResult{}
+
 	p := &pie{pngfile: "pie.png"}
 
 	if err := p.PieChart(
@@ -168,7 +175,7 @@ func (c *Cis) RenderBenchmark(outputdir string) (string, string, error) {
 		[]string{c.results.pass, c.results.fail, c.results.dis},
 		fmt.Sprintf("Degree of fulfilment (%s)", c.runner.ResultPercent()),
 	); err != nil {
-		return "", "", err
+		return res, err
 	}
 	defer func() {
 		if err := p.Close(); err != nil {
@@ -188,14 +195,26 @@ func (c *Cis) RenderBenchmark(outputdir string) (string, string, error) {
 		c.version,
 	)
 	if err != nil {
-		return "", "", err
+		return res, err
 	}
 
 	if err := renderer.Render(outputdir); err != nil {
-		return renderer.Output, "", err
+		res.Output = renderer.Output
+
+		return res, err
 	}
 
-	return renderer.Output, renderer.PDF, nil
+	if err := renderer.RenderJson(outputdir); err != nil {
+		res.Output += renderer.Output
+
+		return res, err
+	}
+
+	res.Output = renderer.Output
+	res.PdfFile = renderer.PDF
+	res.JsonFile = renderer.JSON
+
+	return res, nil
 }
 
 // GetStats returns cis benchmark statistics data
