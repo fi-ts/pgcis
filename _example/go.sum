@@ -8,12 +8,8 @@ github.com/dustin/go-humanize v1.0.1 h1:GzkhY7T5VNhEkwH0PVJgjz+fX1rhBrR7pRT3mDkp
 github.com/dustin/go-humanize v1.0.1/go.mod h1:Mu1zIs6XwVuF/gI1OepvI0qD18qycQx+mFykh5fBlto=
 github.com/emicklei/go-restful/v3 v3.13.0 h1:C4Bl2xDndpU6nJ4bc1jXd+uTmYPVUwkD6bFY/oTyCes=
 github.com/emicklei/go-restful/v3 v3.13.0/go.mod h1:6n3XBCmQQb25CM2LCACGz8ukIrRry+4bhvbpWn3mrbc=
-github.com/fi-ts/colevi v1.0.9 h1:3LbWIpLrS9S/1+6/9i3+PheyXAashF6rai8CgAeP1BM=
-github.com/fi-ts/colevi v1.0.9/go.mod h1:ZWDqidcp3MwvBSK8t4pieQeOxY4vquY0Z3ELk0voq6E=
-github.com/fi-ts/pgcis v0.0.5 h1:egdaDGLCrgOMkOklit9luklGgPrRCNo7MBRCevxDq0w=
-github.com/fi-ts/pgcis v0.0.5/go.mod h1:AHg1hF/p94sxSdMWihbt7KPkbi+pHwmbKTcH+9uyMFM=
-github.com/fi-ts/pgcis v0.0.6 h1:62gg1YqtHBONCmBnnJvWX5fVmsV6L1efpMI3JbXlMBg=
-github.com/fi-ts/pgcis v0.0.6/go.mod h1:AHg1hF/p94sxSdMWihbt7KPkbi+pHwmbKTcH+9uyMFM=
+github.com/fi-ts/colevi v1.0.10 h1:k0v2BqJJVsksnQhNk+EdaxG9w6mz55WugBe2tiTkahs=
+github.com/fi-ts/colevi v1.0.10/go.mod h1:1YwrThdCmDUJb45QOvZlpw0dtn/01nYwpghAfdnZj6c=
 github.com/fxamacker/cbor/v2 v2.9.1 h1:2rWm8B193Ll4VdjsJY28jxs70IdDsHRWgQYAI80+rMQ=
 github.com/fxamacker/cbor/v2 v2.9.1/go.mod h1:vM4b+DJCtHn+zz7h3FFp/hDAI9WNWCsZj23V5ytsSxQ=
 github.com/go-analyze/bulk v0.1.6 h1:D5v1mcSk3EaMuYEZZ0nPysqI/GWuP6RkvBLro4ZLuAM=

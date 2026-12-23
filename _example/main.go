@@ -81,12 +81,13 @@ func cis(version int) error {
 	}
 
 	// render the pdf report
-	output, pdf, err := cisbench.RenderBenchmark(".")
+	res, err := cisbench.RenderBenchmark(".")
 	if err != nil {
-		return fmt.Errorf("failed to render CIS benchmark: %s, typst output: %s", err, output)
+		return fmt.Errorf("failed to render CIS benchmark: %s, typst output: %s", err, res.Output)
 	}
 
-	fmt.Println("CIS report pdf generated:", pdf)
+	fmt.Println("CIS report pdf generated:", res.PdfFile)
+	fmt.Println("CIS report json generated:", res.JsonFile)
 
 	return nil
 }
